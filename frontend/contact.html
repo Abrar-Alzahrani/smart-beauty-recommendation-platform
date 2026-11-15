@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | Smart Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400&family=Poppins:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">Smart Beauty</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="find-artists.html">Find artists</a>
+      <a href="contact.html" class="active">Contact Us</a>
+    </nav>
+    <a href="login.html" class="auth-btn">Login / Sign up</a>
+  </header>
+
+  <main class="contact">
+    <p class="eyebrow">To CONTACT US</p>
+    <h1>We&rsquo;d love to hear from you</h1>
+
+    <form class="contact-form" action="contact.html" method="post">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required />
+      </div>
+
+      <div class="field">
+        <label for="instagram">Instagram</label>
+        <input type="text" id="instagram" name="instagram" autocomplete="off" required />
+      </div>
+
+      <div class="field">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" autocomplete="address-level2" required />
+      </div>
+
+      <button type="submit" class="thanks">Thank you</button>
+    </form>
+  </main>
+</body>
+</html>

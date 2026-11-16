@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artist Profile - Smart Beauty</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Link CSS File -->
+  <link rel="stylesheet" href="artist-profile.css" />
+</head>
+<body>
+
+<!-- Navigation Header -->
+  <header class="navbar">
+    <a href="index.html" class="brand-logo">Smart Beauty</a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#find-artists" class="active">Find artists</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="index.html" class="nav-pill-btn">Sign up / Log in</a>
+    </div>
+  </header>
+
+  <!-- Main Page Container -->
+  <main class="container">
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+      <a href="#home">Home</a>
+      <span>></span>
+      <a href="#find-artists">Find artists</a>
+      <span>></span>
+      <span class="current">Artist Name</span>
+    </div>
+
+    <!-- Artist Header Card -->
+    <section class="profile-header-card">
+      <div class="profile-left">
+        <div class="avatar-placeholder" title="Artist Photo"></div>
+        <div class="artist-details">
+          <h1>Artist Name</h1>
+          <p class="artist-subtitle">Makeup Artist / South Jeddah</p>
+          <div class="specialty-tags">
+            <span class="tag-pill">Soft Makeup</span>
+            <span class="tag-pill">Bridal Makeup</span>
+            <span class="tag-pill">Glam Makeup</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">whatsapp</a>
+        <a href="#social" class="btn-social">social media</a>
+      </div>
+    </section>
+
+    <!-- Lower Content Split Grid -->
+    <div class="content-grid">
+      <!-- Left Column: Portfolio -->
+      <section class="portfolio-section">
+        <h2 class="section-heading">Portfolio</h2>
+        <div class="portfolio-grid">
+          <div class="portfolio-slot" title="Portfolio Image 1"></div>
+          <div class="portfolio-slot" title="Portfolio Image 2"></div>
+          <div class="portfolio-slot" title="Portfolio Image 3"></div>
+          <div class="portfolio-slot" title="Portfolio Image 4"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Services & Reviews -->
+      <aside class="sidebar-cards">
+        <!-- Services & Pricing Card -->
+        <div class="info-card">
+          <h2 class="card-title">Services & Pricing</h2>
+          <div class="pricing-list">
+            <div class="pricing-row">
+              <span>Regular Occasions</span>
+              <span>200 - 600 SAR</span>
+            </div>
+            <div class="pricing-row">
+              <span>Bridal Package</span>
+              <span>Starts from 1,200 SAR</span>
+            </div>
+            <div class="pricing-row">
+              <span>Home Visit</span>
+              <span>Available</span>
+            </div>
+          </div>
+          <p class="booking-note">Bookings are arranged directly with the artist.</p>
+        </div>
+
+        <!-- Client Reviews Card -->
+        <div class="info-card reviews-card">
+          <div class="reviews-header">
+            <h2 class="card-title">Client Reviews</h2>
+            <span class="status-badge" id="statusBadge">New to Smart Beauty</span>
+          </div>
+
+          <div class="rating-summary" id="ratingSummary">
+            <svg class="star-outline-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span id="ratingText">No reviews yet</span>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-reviews-state" id="emptyState">
+            <p class="empty-prompt">Be the first to book and leave a review!</p>
+            <button type="button" class="btn-primary-mauve" id="openReviewBtn">Write a Review</button>
+          </div>
+
+          <!-- Populated Reviews List (Visible after adding a review) -->
+          <div class="reviews-list" id="reviewsList" style="display: none;"></div>
+          <div id="addMoreWrapper" style="display: none; text-align: center; margin-top: 14px;">
+            <button type="button" class="btn-primary-mauve" id="openReviewBtnSecondary">Write a Review</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Share Your Experience Modal -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+
+      <h2 class="modal-title" id="modalTitle">Share Your Experience</h2>
+      <p class="modal-subtitle">Your beauty journey could inspire someone else.</p>
+
+      <form id="reviewForm">
+        <div class="form-group">
+          <label class="form-label">How was your experience?</label>
+          <div class="star-rating-input" id="starRatingContainer">
+            <button type="button" class="star-btn" data-value="1" aria-label="1 star">
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-value="2" aria-label="2 stars">
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-value="3" aria-label="3 stars">
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-value="4" aria-label="4 stars">
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-value="5" aria-label="5 stars">
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <p class="error-hint" id="ratingError">Please select a star rating.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewerName" class="form-label">Your Name</label>
+          <input type="text" id="reviewerName" class="form-input" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reviewerComment" class="form-label">Your review</label>
+          <textarea id="reviewerComment" class="form-textarea" placeholder="Write your review here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-review">Post Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Link JS File -->
+  <script src="artist-profile.js"></script>
+</body>
+</html>

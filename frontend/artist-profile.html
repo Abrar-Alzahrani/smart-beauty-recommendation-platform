@@ -4,51 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Artist Profile - Smart Beauty</title>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Link CSS File -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <header class="header">
+    <a href="home.html" class="logo">Smart Beauty</a>
+    <nav class="nav">
+      <a href="home.html">Home</a>
+      <a href="findartists.html">Find artists</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <a href="login.html" class="auth-btn">Login / Sign up</a>
+  </header>
 
-<!-- Navigation Header -->
-<header class="navbar">
-  <a href="home.html" class="brand-logo">Smart Beauty</a>
-
-  <nav class="nav-links">
-    <a href="home.html">Home</a>
-    <a href="findartists.html" class="active">Find artists</a>
-    <a href="contact.html">Contact Us</a>
-  </nav>
-
-  <div class="nav-actions">
-    <a href="login.html" class="nav-pill-btn">Log In</a>
-  </div>
-</header>
-
-<!-- Breadcrumbs -->
-<div class="breadcrumbs">
-  <a href="home.html">Home</a>
-  <span>></span>
-  <a href="findartists.html">Find artists</a>
-  <span>></span>
-  <span class="current">Artist Name</span>
-</div>
-
-  <!-- Main Page Container -->
   <main class="container">
-    <!-- Breadcrumbs -->
-    <div class="breadcrumbs">
-      <a href="#home">Home</a>
-      <span>></span>
-      <a href="#find-artists">Find artists</a>
-      <span>></span>
-      <span class="current">Artist Name</span>
-    </div>
-
     <!-- Artist Header Card -->
     <section class="profile-header-card">
       <div class="profile-left">
@@ -75,26 +48,24 @@
       <!-- Left Column: Portfolio -->
       <section class="portfolio-section">
         <h2 class="section-heading">Portfolio</h2>
-<div class="portfolio-grid">
-  <div class="portfolio-slot" title="Portfolio Image 1">
-    <img src="spa.jpg" alt="Portfolio Image 1" />
-  </div>
-  <div class="portfolio-slot" title="Portfolio Image 2">
-    <img src="test.jpg" alt="Portfolio Image 2" />
-  </div>
-  <div class="portfolio-slot" title="Portfolio Image 3">
-    <img src="test.jpg" alt="Portfolio Image 3" />
-  </div>
-  <div class="portfolio-slot" title="Portfolio Image 4">
-    <img src="test.jpg" alt="Portfolio Image 4" />
-  </div>
-</div>
+        <div class="portfolio-grid">
+          <div class="portfolio-slot" title="Portfolio Image 1">
+            <img src="spa.jpg" alt="Portfolio Image 1" />
+          </div>
+          <div class="portfolio-slot" title="Portfolio Image 2">
+            <img src="test.jpg" alt="Portfolio Image 2" />
+          </div>
+          <div class="portfolio-slot" title="Portfolio Image 3">
+            <img src="test.jpg" alt="Portfolio Image 3" />
+          </div>
+          <div class="portfolio-slot" title="Portfolio Image 4">
+            <img src="test.jpg" alt="Portfolio Image 4" />
+          </div>
+        </div>
       </section>
-      
 
       <!-- Right Column: Services & Reviews -->
       <aside class="sidebar-cards">
-        <!-- Services & Pricing Card -->
         <div class="info-card">
           <h2 class="card-title">Services & Pricing</h2>
           <div class="pricing-list">
@@ -114,7 +85,6 @@
           <p class="booking-note">Bookings are arranged directly with the artist.</p>
         </div>
 
-        <!-- Client Reviews Card -->
         <div class="info-card reviews-card">
           <div class="reviews-header">
             <h2 class="card-title">Client Reviews</h2>
@@ -128,13 +98,11 @@
             <span id="ratingText">No reviews yet</span>
           </div>
 
-          <!-- Empty State -->
           <div class="empty-reviews-state" id="emptyState">
             <p class="empty-prompt">Be the first to book and leave a review!</p>
             <button type="button" class="btn-primary-mauve" id="openReviewBtn">Write a Review</button>
           </div>
 
-          <!-- Populated Reviews List (Visible after adding a review) -->
           <div class="reviews-list" id="reviewsList" style="display: none;"></div>
           <div id="addMoreWrapper" style="display: none; text-align: center; margin-top: 14px;">
             <button type="button" class="btn-primary-mauve" id="openReviewBtnSecondary">Write a Review</button>
@@ -157,29 +125,19 @@
           <label class="form-label">How was your experience?</label>
           <div class="star-rating-input" id="starRatingContainer">
             <button type="button" class="star-btn" data-value="1" aria-label="1 star">
-              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </button>
             <button type="button" class="star-btn" data-value="2" aria-label="2 stars">
-              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </button>
             <button type="button" class="star-btn" data-value="3" aria-label="3 stars">
-              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </button>
             <button type="button" class="star-btn" data-value="4" aria-label="4 stars">
-              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </button>
             <button type="button" class="star-btn" data-value="5" aria-label="5 stars">
-              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </button>
           </div>
           <p class="error-hint" id="ratingError">Please select a star rating.</p>
@@ -200,7 +158,6 @@
     </div>
   </div>
 
-  <!-- Link JS File -->
   <script src="script.js"></script>
 </body>
 </html>

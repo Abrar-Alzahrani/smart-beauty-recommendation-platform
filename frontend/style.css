@@ -1,7 +1,8 @@
 /* =====================================================
    Smart Beauty - Complete & Final Unified Stylesheet
    ===================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');:root {
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root {
   --plum: #6b3b4a;
   --plum-dark: #4a2433;
   --plum-light: #A07B86;

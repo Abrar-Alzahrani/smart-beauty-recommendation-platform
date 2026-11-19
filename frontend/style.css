@@ -117,35 +117,37 @@ svg { display: block; }
 /* =====================================================
    HOME & CARDS
    ===================================================== */
-.cards { 
-  display: grid; 
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 28px; 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
   padding: 20px 0;
 }
 
 .card {
-  background: var(--white, #fff);
-  border: 1px solid var(--border-mauve, #9F7C86);
+  background: var(--page-bg);
+  border: 1.5px solid #3c2a30;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: var(--shadow-soft, 0 4px 14px rgba(107, 59, 74, .08));
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .22);
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(107, 59, 74, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(74, 36, 51, .24);
+  border-color: var(--plum-dark);
 }
 
 .card-img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-bottom: 1px solid var(--border-mauve, #9F7C86);
+  aspect-ratio: 4 / 2.6;
+  border-bottom: 1.2px solid #523b43;
   overflow: hidden;
-  background: var(--avatar-gray, #D5D5D5);
+  background: var(--page-bg);
+  position: relative;
 }
 
 .card-img img {
@@ -155,54 +157,35 @@ svg { display: block; }
   display: block;
 }
 
-.card-body { 
-  padding: 18px 20px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto auto auto;
-  gap: 4px 12px;
+.card-img img[src=""] {
+  display: none;
+}
+
+.card-body {
+  padding: 18px 20px 16px;
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
-}
-
-.card-title, .card-body h3, .card-body h4 {
-  grid-column: 1 / -1;
-  font-family: var(--font-head, Georgia, serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--plum-dark, #4a2433);
-  margin-bottom: 4px;
-}
-
-.card-subtitle, .card-category {
-  grid-column: 1 / 2;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--plum, #6b3b4a);
-}
-
-.card-price {
-  grid-column: 1 / 2;
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: #555;
-  margin-top: 2px;
+  min-height: 76px;
+  background: var(--page-bg);
 }
 
 .card-view, .card-link {
-  grid-column: 2 / 3;
-  grid-row: 2 / 4;
-  justify-self: end;
-  align-self: end;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--plum, #6b3b4a);
-  text-decoration: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: #1d1518;
+  text-decoration: none !important;
   transition: color 0.2s;
 }
 
 .card-view:hover, .card-link:hover {
-  text-decoration: underline;
-  color: var(--plum-dark, #4a2433);
+  text-decoration: underline !important;
+  color: var(--plum-dark);
+  background: none;
 }
 
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; background: var(--hero-bg); padding: 28px max(4%, calc((100% - 1200px) / 2)); min-height: 380px; border-bottom: 1px solid var(--plum-dark); }
@@ -1003,14 +986,40 @@ body { line-height: 1.55; color: var(--text-dark); }
 
 /* --- Artist cards --- */
 .cards { gap: 24px; }
-.card { border: 1px solid var(--line-soft); border-radius: 16px; box-shadow: var(--shadow-1); }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--plum-light); }
-.card-img { border-bottom: 1px solid var(--line-soft); }
-.card-body { padding: 14px 18px; }
-.card-view, .card-link {
-  padding: 6px 16px; border: 1px solid var(--plum); border-radius: 999px;
-  font-size: .78rem; text-decoration: none !important;
-  transition: background .2s, color .2s;
+.cards .card {
+  background: var(--page-bg);
+  border: 1.5px solid #3c2a30;
+  border-radius: 18px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .22);
+}
+.cards .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(74, 36, 51, .24);
+  border-color: var(--plum-dark);
+}
+.cards .card-img {
+  border-bottom: 1.2px solid #523b43;
+  background: var(--page-bg);
+}
+.cards .card-body {
+  padding: 18px 20px 16px;
+  background: var(--page-bg);
+}
+.cards .card-view,
+.cards .card-link {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: .86rem;
+  color: #1d1518;
+  text-decoration: none !important;
+}
+.cards .card-view:hover,
+.cards .card-link:hover {
+  background: none;
+  color: var(--plum-dark);
+  text-decoration: underline !important;
 }
 .card-view:hover, .card-link:hover { background: var(--plum); color: #fff; }
 

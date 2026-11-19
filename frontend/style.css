@@ -385,8 +385,7 @@ body:has(#signup-form) .card input:not([type="checkbox"]):not([type="radio"]) {
 .btn-filters svg { position: absolute; top: 5px; right: 8px; }
 
 .list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-.list-head h2 { font-family: var(--font-head); font-size: 1.6rem; font-weight: 400; color: #000; }
-.sort { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--plum-text); font-weight: 300 !important; }
+.list-head h2 { font-family: 'Bitter', Georgia, serif !important; font-size: 1.6rem !important; font-weight: 400 !important; color: #000 !important; }
 .sort select { font-family: var(--font-body); font-size: .8rem; color: var(--plum-text); background: #fff; border: 1px solid var(--plum-dark); border-radius: 999px; padding: 6px 12px; }
 
 .card.is-hidden { display: none; }

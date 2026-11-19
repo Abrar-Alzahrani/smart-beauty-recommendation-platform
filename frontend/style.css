@@ -143,7 +143,7 @@ svg { display: block; }
 .card-img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-bottom: 1px solid var(--border-mauve, #9F7C86);
   overflow: hidden;
   background: var(--avatar-gray, #D5D5D5);
 }

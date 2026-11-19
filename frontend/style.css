@@ -155,10 +155,6 @@ svg { display: block; }
   display: block;
 }
 
-.card-img img[src=""] {
-  display: none;
-}
-
 .card-body { 
   padding: 18px 20px;
   display: grid;

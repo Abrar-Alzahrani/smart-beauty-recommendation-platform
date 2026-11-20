@@ -57,7 +57,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const reviews = [];
 
     // Open & Close Modal Functions
-    function openModal() {
+    async function openModal() {
+      const nameInput = document.getElementById('reviewerName');
+
+      if (nameInput) {
+        nameInput.readOnly = true;
+        try {
+          const res = await fetch('/api/auth/me');
+          if (res.ok) {
+            const user = await res.json();
+            if (user.full_name) {
+              nameInput.value = user.full_name;
+            }
+          }
+        } catch (err) {
+          console.error('Error loading current user:', err);
+        }
+      }
+
       reviewModal.classList.add('open');
     }
 
@@ -125,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = nameInput.value.trim();
         const comment = commentInput.value.trim();
 
-        if (!name || !comment) return;
+        if (!name) return;
 
         reviews.unshift({
           name,
@@ -156,22 +173,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (ratingText) ratingText.textContent = `${avg} (${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'})`;
       if (statusBadge) statusBadge.textContent = 'Verified Artist';
 
-      if (reviewsList) {
+    if (reviewsList) {
         reviewsList.innerHTML = reviews.map((r) => {
           const starsStr = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+          const commentHTML = r.comment
+            ? `<p class="review-text">${escapeHTML(r.comment)}</p>`
+            : '';
           return `
             <div class="review-item">
               <div class="review-item-top">
                 <span class="review-author">${escapeHTML(r.name)}</span>
                 <span class="review-stars">${starsStr}</span>
               </div>
-              <p class="review-text">${escapeHTML(r.comment)}</p>
+              ${commentHTML}
             </div>
           `;
         }).join('');
       }
     }
-
     // Prevent XSS
     function escapeHTML(str) {
       const div = document.createElement('div');

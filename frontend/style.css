@@ -1108,3 +1108,16 @@ body:has(#signin-form) .card input:focus, body:has(#signup-form) .card input:foc
   .contact { padding-top: 56px; }
   .contact-form { gap: 28px; }
 }
+
+
+
+/* Smart Beauty API integration: small additions; original style.css unchanged */
+.artist-card-info { padding: 10px 16px 0; font-size: .79rem; color: var(--plum, #6b3b4a); }
+.artist-card-info strong { display:block; font-size: .95rem; overflow-wrap:anywhere; }
+.artist-card-info span { display:block; margin-top:4px; }
+.card-img .image-fallback { display:grid; place-items:center; height:100%; color:#6b3b4a; padding:12px; text-align:center; }
+.avatar-placeholder img { width:100%; height:100%; object-fit:cover; }
+.profile-actions a[hidden], .specialty-tags[hidden] { display:none !important; }
+.integration-message { padding:12px; color:#6b3b4a; text-align:center; }
+.integration-note { font-size:.72rem; color:#7a5565; margin:6px 0 14px; }
+.range-value input { width: 7ch; }

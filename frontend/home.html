@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="/smart_beauty.png">
 </head>
 <body>
   <header class="header">
@@ -33,44 +34,9 @@
 
     <section class="artists" id="artists">
       <h2>Artists For You</h2>
-      <div class="cards">
-        <article class="card">
-         <div class="card-img">
-  <img src="مسار-الصورة-هنا" alt="Artist Image">
-</div>
-          <div class="card-body">
-            <a href="artist-profile.html" class="card-view">view</a>
-          </div>
-        </article>
-
-        <article class="card">
-         <div class="card-img">
-  <img src="مسار-الصورة-هنا" alt="Artist Image">
-</div>
-          <div class="card-body">
-            <a href="artist-profile.html" class="card-view">view</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-img">
-  <img src="مسار-الصورة-هنا" alt="Artist Image">
-</div>
-          <div class="card-body">
-            <a href="artist-profile.html" class="card-view">view</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-img">
-  <img src="مسار-الصورة-هنا" alt="Artist Image">
-</div>
-          <div class="card-body">
-            <a href="artist-profile.html" class="card-view">view</a>
-          </div>
-        </article>
-      </div>
-    </section>
+      <div class="cards" id="artistCards" aria-live="polite"></div>
+      </section>
   </main>
+  <script src="script.js"></script>
 </body>
 </html>

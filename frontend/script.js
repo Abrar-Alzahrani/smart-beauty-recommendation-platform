@@ -1,202 +1,146 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-  // --- 1. Show / Hide Password (Used in Sign In and Sign Up pages) ---
-  const passwordInput = document.getElementById('password');
-  const toggleBtn = document.getElementById('toggle-password');
-  const eyeIcon = document.getElementById('eye-icon');
-
-  if (passwordInput && toggleBtn && eyeIcon) {
-    const eyeOff = eyeIcon.innerHTML;
-    const eyeOn = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
-
-    toggleBtn.addEventListener('click', () => {
-      const hidden = passwordInput.type === 'password';
-      passwordInput.type = hidden ? 'text' : 'password';
-      eyeIcon.innerHTML = hidden ? eyeOn : eyeOff;
-      toggleBtn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
-    });
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+  const categoryLabel = {makeup:'Makeup Artist',hair:'Hair Artist',both:'Makeup & Hair Artist'};
+  const locationLabel = {client_home:"Client's Home",salon:'Salon',studio:'Studio',artist_home:"Artist's Home"};
+  const areaLabel = {north:'North',central:'Central',south:'South'};
+  const number = value => value === null || value === undefined || value === '' ? null : Number(value);
+  const money = value => {const n=number(value);return n === null || !Number.isFinite(n)?'Not listed':`${n.toLocaleString('en-US')} SAR`;};
+  async function api(url){const res=await fetch(url);const json=await res.json();if(!res.ok||!json.success)throw new Error(json.message||'Request failed');return json;}
+  function el(tag, className, content){const node=document.createElement(tag);if(className)node.className=className;if(content!==undefined)node.textContent=content;return node;}
+  function artistCard(a){
+    const card=el('article','card');
+    const imageBox=el('div','card-img');
+    if(a.profile_image_url){const img=el('img');img.src=a.profile_image_url;img.alt=`${a.full_name} portfolio`;img.loading='lazy';img.onerror=()=>{imageBox.replaceChildren(el('span','image-fallback','Image unavailable'));};imageBox.append(img);}
+    else imageBox.append(el('span','image-fallback','No image available'));
+    const info=el('div','artist-card-info');info.append(el('strong','',a.full_name),el('span','',categoryLabel[a.service_category]||a.service_category),el('span','',`From ${money(a.min_regular_price)}`));
+    const body=el('div','card-body');const link=el('a','card-view','view');link.href=`artist-profile.html?id=${encodeURIComponent(a.artist_id)}`;body.append(link);
+    card.append(imageBox,info,body);return card;
   }
-
-  // --- 2. Sign In Form Submission ---
-  const signinForm = document.getElementById('signin-form');
-  if (signinForm) {
-    signinForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      // TODO: connect to your backend login here
-      alert('Signed in (demo)');
-    });
+  const cards=$('#artistCards');
+  if(cards){
+    const isExplore=!!$('.explore');let all=[];
+    const search=$('#searchInput'), sort=$('.sort select'), panel=$('.panel'), noResults=$('#noResults');
+    const catInputs=$$('input[name="cat"]');
+    const minSlider=panel?.querySelector('input[name="min"]'),maxSlider=panel?.querySelector('input[name="max"]');
+    const minBox=panel?.querySelector('input[name="min_price"]'),maxBox=panel?.querySelector('input[name="max_price"]');
+    const params=new URLSearchParams(location.search);if(search)search.value=params.get('q')||'';
+    const selectedCategory=()=>({'cat-mh':'both','cat-makeup':'makeup','cat-hair':'hair'}[catInputs.find(x=>x.checked)?.id]||'all');
+    function render(){
+      const term=(search?.value||'').trim().toLocaleLowerCase();const cat=selectedCategory();
+      const areas=$$('input[name="loc"]:checked',panel||document).map(x=>x.value.toLowerCase());
+      const locations=$$('input[name="service_loc"]:checked',panel||document).map(x=>Object.keys(locationLabel).find(k=>locationLabel[k]===x.value)).filter(Boolean);
+      const min=number(minBox?.value),max=number(maxBox?.value);
+      const result=all.filter(a=>{
+        if(term&&!a.full_name.toLocaleLowerCase().includes(term))return false;
+        if(cat==='both'&&a.service_category!=='both')return false;
+        if((cat==='makeup'||cat==='hair')&&a.service_category!==cat)return false;
+        if(areas.length&&!a.locations?.some(loc=>areas.includes(loc.area_code)))return false;
+        if(locations.length&&!a.locations?.some(loc=>locations.includes(loc.location_type)&&(areas.length===0||areas.includes(loc.area_code))))return false;
+        // An artist matches the budget when their published regular price range overlaps it.
+        const lo=number(a.min_regular_price),hi=number(a.max_regular_price)??lo;
+        if(isExplore&&lo!==null&&max!==null&&lo>max)return false;
+        if(isExplore&&hi!==null&&min!==null&&hi<min)return false;
+        return true;
+      });
+      if(sort){const direction=sort.value==='desc'?-1:1;result.sort((a,b)=>direction*((number(a.min_regular_price)??Infinity)-(number(b.min_regular_price)??Infinity)));}
+      cards.replaceChildren(...(isExplore?result:result.slice(0,4)).map(artistCard));
+      if(noResults){noResults.hidden=result.length>0;noResults.textContent=result.length?'':'No artists match your search.';}
+    }
+    cards.append(el('p','integration-message','Loading artists...'));
+    api('/api/artists').then(data=>{all=data.artists;render();}).catch(err=>{cards.replaceChildren(el('p','integration-message',`Could not load artists: ${err.message}`));});
+    catInputs.forEach(input=>input.addEventListener('change',render));
+    sort?.addEventListener('change',render);
+    $('.search-row')?.addEventListener('submit',e=>{e.preventDefault();render();});
+    panel?.addEventListener('submit',e=>{e.preventDefault();render();location.hash='artists';});
+    const show=panel?.querySelector('.btn-show');show?.addEventListener('click',e=>{e.preventDefault();render();location.hash='artists';});
+    panel?.addEventListener('reset',()=>setTimeout(()=>{render();},0));
+    // Synchronize range sliders and number fields.
+    for(const [slider,box] of [[minSlider,minBox],[maxSlider,maxBox]]){
+      slider?.addEventListener('input',()=>{box.value=slider.value;});
+      box?.addEventListener('input',()=>{if(slider)slider.value=box.value;});
+    }
   }
-
-  // --- 3. Sign Up Form Submission ---
-  const signupForm = document.getElementById('signup-form');
-  if (signupForm) {
-    signupForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      // TODO: send fullname, email and password to your backend here
-      alert('Account created (demo)');
-    });
-  }
-
-  // --- 4. Artist Profile Page (Modal & Reviews Functionality) ---
-  const reviewModal = document.getElementById('reviewModal');
-  const openReviewBtn = document.getElementById('openReviewBtn');
-  const openReviewBtnSecondary = document.getElementById('openReviewBtnSecondary');
-  const closeModalBtn = document.getElementById('closeModalBtn');
-  const starBtns = document.querySelectorAll('.star-btn');
-  const reviewForm = document.getElementById('reviewForm');
-  const ratingError = document.getElementById('ratingError');
-
-  const emptyState = document.getElementById('emptyState');
-  const reviewsList = document.getElementById('reviewsList');
-  const addMoreWrapper = document.getElementById('addMoreWrapper');
-  const ratingText = document.getElementById('ratingText');
-  const statusBadge = document.getElementById('statusBadge');
-
-  if (reviewModal) {
-    let selectedRating = 0;
-    const reviews = [];
-
-    // Open & Close Modal Functions
-    async function openModal() {
-      const nameInput = document.getElementById('reviewerName');
-
-      if (nameInput) {
-        nameInput.readOnly = true;
-        try {
-          const res = await fetch('/api/auth/me');
-          if (res.ok) {
-            const user = await res.json();
-            if (user.full_name) {
-              nameInput.value = user.full_name;
-            }
+  const profile=$('.profile-header-card');
+  if(profile){
+    const id=new URLSearchParams(location.search).get('id');
+    const title=$('.artist-details h1'),subtitle=$('.artist-subtitle'),tags=$('.specialty-tags');
+    const avatar=$('.avatar-placeholder'),portfolio=$('.portfolio-grid'),lists=$$('.info-card .pricing-list');
+    const whatsapp=$('.btn-whatsapp'),social=$('.btn-social');
+    const reviewButtons=$$('#openReviewBtn, #openReviewBtnSecondary');
+    reviewButtons.forEach(btn=>{btn.disabled=true;btn.title='Reviews are not available yet';btn.style.display='none';});
+    $('#ratingText').textContent='Reviews are not available yet';
+    $('#statusBadge').textContent='Artist profile';
+    if(tags)tags.replaceChildren();
+    if(portfolio)portfolio.replaceChildren();
+    if(lists[0])lists[0].replaceChildren();if(lists[1])lists[1].replaceChildren();
+    if(whatsapp)whatsapp.hidden=true;if(social)social.hidden=true;
+    if(!id||!/^\d+$/.test(id)){title.textContent='Choose an artist from Find Artists';return;}
+    function row(label,value){const r=el('div','pricing-row');r.append(el('span','',label),el('span','',value));return r;}
+    api(`/api/artists/${encodeURIComponent(id)}`).then(({artist:a})=>{
+      title.textContent=a.full_name;document.title=`${a.full_name} - Smart Beauty`;
+      subtitle.textContent=categoryLabel[a.service_category]||'Beauty Artist';
+      if(tags){
+        const serviceTags=String(a.service_tags||a.serviceTags||'')
+          .split(',')
+          .map(t=>t.trim())
+          .filter(Boolean);
+        for(const tag of serviceTags)tags.append(el('span','tag-pill',tag));
+      }
+      if(a.images?.length){
+        const avatarImage=a.images.find(i=>Number(i.is_profile_avatar)===1)||a.images[0];
+        if(avatarImage?.image_url_full){const img=el('img');img.src=avatarImage.image_url_full;img.alt=a.full_name;avatar.replaceChildren(img);}
+        const rawPortfolio=a.images.filter(item=>item!==avatarImage&&Number(item.is_profile_avatar)!==1);
+        const makeup=rawPortfolio.filter(i=>(i.image_url||i.image_url_full||'').toLowerCase().includes('/makeup/'));
+        const hair=rawPortfolio.filter(i=>(i.image_url||i.image_url_full||'').toLowerCase().includes('/hair/'));
+        const rest=rawPortfolio.filter(i=>!makeup.includes(i)&&!hair.includes(i));
+        const portfolioItems=[];
+        const max=Math.max(makeup.length,hair.length);
+        for(let i=0;i<max;i++){
+          if(makeup[i])portfolioItems.push(makeup[i]);
+          if(hair[i])portfolioItems.push(hair[i]);
+        }
+        portfolioItems.push(...rest);
+        for(const item of portfolioItems){if(!item.image_url_full)continue;const slot=el('div','portfolio-slot');const img=el('img');img.src=item.image_url_full;img.alt=`${a.full_name} portfolio`;img.loading='lazy';slot.append(img);portfolio.append(slot);}
+      }
+      const minRegular=number(a.min_regular_price);
+      const maxRegular=number(a.max_regular_price);
+      if(minRegular!==null&&maxRegular!==null){
+        lists[0].append(row('Regular occasions',`${money(minRegular)} – ${money(maxRegular)}`));
+      }else if(minRegular!==null){
+        lists[0].append(row('Regular occasions',`From ${money(minRegular)}`));
+      }else if(maxRegular!==null){
+        lists[0].append(row('Regular occasions',`Up to ${money(maxRegular)}`));
+      }
+      if(number(a.bridal_price_start)!==null)lists[0].append(row('Bridal package',`From ${money(a.bridal_price_start)}`));
+      if(!a.locations?.length){
+        lists[1].append(row('Locations','Not listed'));
+      }else{
+        const grouped=new Map();
+        const salonName=String(a.salon_name||'').trim();
+        for(const loc of a.locations){
+          const typeLabel=locationLabel[loc.location_type]||loc.location_type;
+          let areaText=`${areaLabel[loc.area_code]||loc.area_code} Jeddah`;
+          if(loc.location_type==='salon'&&salonName){
+            areaText=`${salonName} (${areaText})`;
           }
-        } catch (err) {
-          console.error('Error loading current user:', err);
+          if(!grouped.has(typeLabel))grouped.set(typeLabel,[]);
+          if(!grouped.get(typeLabel).includes(areaText))grouped.get(typeLabel).push(areaText);
+        }
+        for(const [typeLabel,areas] of grouped){
+          lists[1].append(row(typeLabel,areas.join('، ')));
         }
       }
-
-      reviewModal.classList.add('open');
-    }
-
-    function closeModal() {
-      reviewModal.classList.remove('open');
-      if (ratingError) ratingError.style.display = 'none';
-    }
-
-    if (openReviewBtn) openReviewBtn.addEventListener('click', openModal);
-    if (openReviewBtnSecondary) openReviewBtnSecondary.addEventListener('click', openModal);
-    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-
-    reviewModal.addEventListener('click', (e) => {
-      if (e.target === reviewModal) closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && reviewModal.classList.contains('open')) {
-        closeModal();
-      }
-    });
-
-    // Star Rating Hover & Selection
-    function updateStars(rating, isHover = false) {
-      starBtns.forEach((btn) => {
-        const val = Number(btn.dataset.value);
-        btn.classList.remove('active', 'hovered');
-        if (val <= rating) {
-          btn.classList.add(isHover ? 'hovered' : 'active');
-        }
-      });
-    }
-
-    starBtns.forEach((btn) => {
-      btn.addEventListener('mouseenter', () => {
-        updateStars(Number(btn.dataset.value), true);
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        updateStars(selectedRating, false);
-      });
-
-      btn.addEventListener('click', () => {
-        selectedRating = Number(btn.dataset.value);
-        if (ratingError) ratingError.style.display = 'none';
-        updateStars(selectedRating, false);
-      });
-    });
-
-    // Submit Review Form
-    if (reviewForm) {
-      reviewForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        if (selectedRating === 0) {
-          if (ratingError) ratingError.style.display = 'block';
-          return;
-        }
-
-        const nameInput = document.getElementById('reviewerName');
-        const commentInput = document.getElementById('reviewerComment');
-        
-        if (!nameInput || !commentInput) return;
-
-        const name = nameInput.value.trim();
-        const comment = commentInput.value.trim();
-
-        if (!name) return;
-
-        reviews.unshift({
-          name,
-          rating: selectedRating,
-          comment
-        });
-
-        renderReviews();
-
-        // Reset form & close modal
-        reviewForm.reset();
-        selectedRating = 0;
-        updateStars(0);
-        closeModal();
-      });
-    }
-
-    // Render Reviews List
-    function renderReviews() {
-      if (reviews.length === 0) return;
-
-      if (emptyState) emptyState.style.display = 'none';
-      if (reviewsList) reviewsList.style.display = 'flex';
-      if (addMoreWrapper) addMoreWrapper.style.display = 'block';
-
-      // Calculate Average Rating
-      const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
-      if (ratingText) ratingText.textContent = `${avg} (${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'})`;
-      if (statusBadge) statusBadge.textContent = 'Verified Artist';
-
-    if (reviewsList) {
-        reviewsList.innerHTML = reviews.map((r) => {
-          const starsStr = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
-          const commentHTML = r.comment
-            ? `<p class="review-text">${escapeHTML(r.comment)}</p>`
-            : '';
-          return `
-            <div class="review-item">
-              <div class="review-item-top">
-                <span class="review-author">${escapeHTML(r.name)}</span>
-                <span class="review-stars">${starsStr}</span>
-              </div>
-              ${commentHTML}
-            </div>
-          `;
-        }).join('');
-      }
-    }
-    // Prevent XSS
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+      // Use only valid international phone digits; never guess a missing number.
+      let phone=String(a.whatsapp_number||'').replace(/[^\d]/g,'');
+      if(phone.startsWith('00'))phone=phone.slice(2);
+      if(/^05\d{8}$/.test(phone))phone='966'+phone.slice(1);
+      else if(/^5\d{8}$/.test(phone))phone='966'+phone;
+      if(/^\d{10,15}$/.test(phone)){whatsapp.href=`https://wa.me/${phone}`;whatsapp.hidden=false;}
+      try{const u=new URL(a.portfolio_url);if(['https:','http:'].includes(u.protocol)){social.href=u.href;social.target='_blank';social.rel='noopener noreferrer';social.hidden=false;}}catch{}
+    }).catch(err=>{title.textContent=`Unable to load artist: ${err.message}`;});
   }
-
+  const password=$('#password'),toggle=$('#toggle-password'),eye=$('#eye-icon');
+  if(password&&toggle&&eye){const initial=eye.innerHTML;const visible='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';toggle.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';eye.innerHTML=show?visible:initial;toggle.setAttribute('aria-label',show?'Hide password':'Show password');});}
+  for(const selector of ['#signin-form','#signup-form'])$(selector)?.addEventListener('submit',e=>{e.preventDefault();alert('Account registration and sign-in are not available yet.');});
 });

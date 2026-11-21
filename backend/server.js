@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -14,13 +13,10 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Serve artist images
-app.use(
-  '/images',
-  express.static(
-    path.join(__dirname, 'Smart Beauty -Artist Profoilo')
-  )
-);
+// Serve artist images from inside the backend directory
+const imagesDir = path.join(__dirname, 'Smart Beauty -Artist Profoilo');
+console.log('Serving images from:', imagesDir);
+app.use('/images', express.static(imagesDir));
 
 // API routes
 app.use('/api/artists', artistsRoutes);
@@ -50,7 +46,14 @@ app.use('/api', (req, res) => {
   });
 });
 
+// Serve frontend files and default home page
+const frontendDir = path.join(__dirname, '..', 'frontend');
+app.use(express.static(frontendDir));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(frontendDir, 'home.html'));
+});
+
 app.listen(PORT, () => {
   console.log(`Smart Beauty Backend running on port ${PORT}`);
 });
-  

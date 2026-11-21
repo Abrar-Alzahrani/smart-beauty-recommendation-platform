@@ -249,16 +249,16 @@ SET @artist_id = LAST_INSERT_ID();
 INSERT INTO artist_locations (artist_id, location_type, area_code) VALUES
 (@artist_id, 'salon', 'central');
 INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) VALUES
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /profile.PNG', 1, 0),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /hair/hair_01.jpeg', 0, 1),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /hair/hair_02.jpeg', 0, 2),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /hair/hair_03.jpeg', 0, 3),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /hair/hair_04.jpeg', 0, 4),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /hair/hair_05.jpeg', 0, 5),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /makeup/makeup_01.jpeg', 0, 6),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /makeup/makeup_02.jpeg', 0, 7),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /makeup/makeup_03.jpeg', 0, 8),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon /makeup/makeup_04.jpeg', 0, 9);
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/profile.PNG', 1, 0),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/hair/hair_01.jpeg', 0, 1),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/hair/hair_02.jpeg', 0, 2),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/hair/hair_03.jpeg', 0, 3),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/hair/hair_04.jpeg', 0, 4),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/hair/hair_05.jpeg', 0, 5),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/makeup/makeup_01.jpeg', 0, 6),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/makeup/makeup_02.jpeg', 0, 7),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/makeup/makeup_03.jpeg', 0, 8),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Beautifly Salon/makeup/makeup_04.jpeg', 0, 9);
 
 -- Artist 15
 INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Amal Ahmed', '966565633561', 'both', 400.00, 400.00, 1500.00, 'Diwan aljmal salon', 'https://www.tiktok.com/@diwan_aljmal2?_r=1&_t=ZS-9BFIuzI2yNY', 1, '2026-10-24 00:37:15');
@@ -524,7 +524,7 @@ INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) 
 (@artist_id, 'Smart Beauty -Artist Profoilo/Hair only/Layan Alattas/hair/hair_23.PNG', 0, 23);
 
 -- Artist 26
-INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Ebtisam Alahdl', '966557334278', 'makeup', 2500.00, 5000.00, 2500.00, 'EMA Salon', 'https://linktr.ee/ebtisamalahdal?utm_source=linktree_profile_share&ltsid=4ca4a4a0-d4a6-4411-8574-f279a1e2fca1', 1, '2026-11-11 13:11:30');
+INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Ebtisam Alahdl', '966557334278', 'makeup', NULL, NULL, 2500.00, 'EMA Salon', 'https://linktr.ee/ebtisamalahdal?utm_source=linktree_profile_share&ltsid=4ca4a4a0-d4a6-4411-8574-f279a1e2fca1', 1, '2026-11-11 13:11:30');
 SET @artist_id = LAST_INSERT_ID();
 INSERT INTO artist_locations (artist_id, location_type, area_code) VALUES
 (@artist_id, 'client_home', 'central'),
@@ -569,7 +569,7 @@ INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) 
 (@artist_id, 'Smart Beauty -Artist Profoilo/Hair only/Azezh snoosy/hair/hair_12.PNG', 0, 12);
 
 -- Artist 28
-INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('EMAN ALAHDL', '966508732340', 'makeup', 2500.00, 4999.00, 2500.00, 'EMA Salon', 'https://www.instagram.com/eman_alahdl_artist?exln=MW9jMjUwYmV3bW15cg==', 1, '2026-11-11 13:40:56');
+INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('EMAN ALAHDL', '966508732340', 'makeup', NULL, NULL, 2500.00, 'EMA Salon', 'https://www.instagram.com/eman_alahdl_artist?exln=MW9jMjUwYmV3bW15cg==', 1, '2026-11-11 13:40:56');
 SET @artist_id = LAST_INSERT_ID();
 INSERT INTO artist_locations (artist_id, location_type, area_code) VALUES
 (@artist_id, 'salon', 'central');
@@ -761,14 +761,14 @@ INSERT INTO artist_locations (artist_id, location_type, area_code) VALUES
 (@artist_id, 'client_home', 'south');
 INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) VALUES
 (@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/profile.png', 1, 0),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_01.PNG', 0, 1),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_02.PNG', 0, 2),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_03.PNG', 0, 3),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_04.PNG', 0, 4),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_05.PNG', 0, 5),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_06.PNG', 0, 6),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_07.PNG', 0, 7),
-(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup /makeup_08.PNG', 0, 8);
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_01.PNG', 0, 1),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_02.PNG', 0, 2),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_03.PNG', 0, 3),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_04.PNG', 0, 4),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_05.PNG', 0, 5),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_06.PNG', 0, 6),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_07.PNG', 0, 7),
+(@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Huda Omar alamoudi/makeup/makeup_08.PNG', 0, 8);
 
 -- Artist 36
 INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Lujain Khlifah', '966544561487', 'both', 650.00, 800.00, 2200.00, NULL, 'https://instagram.com/lujain_khlifah?', 1, '2026-11-17 13:35:14');
@@ -794,7 +794,7 @@ INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) 
 (@artist_id, 'Smart Beauty -Artist Profoilo/Both Makeup & Hair/Lujain Khlifah/makeup/makeup_12.PNG', 0, 12);
 
 -- Artist 37
-INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Weam Alzahrani', '966542882049', 'makeup', 2000.00, 3000.00, 2000.00, NULL, 'https://www.instagram.com/weamaalzahrani', 1, '2026-11-17 23:06:28');
+INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Weam Alzahrani', '966542882049', 'makeup', NULL, NULL, 2000.00, NULL, 'https://www.instagram.com/weamaalzahrani', 1, '2026-11-17 23:06:28');
 SET @artist_id = LAST_INSERT_ID();
 INSERT INTO artist_locations (artist_id, location_type, area_code) VALUES
 (@artist_id, 'studio', 'north');
@@ -844,7 +844,7 @@ INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) 
 (@artist_id, 'Smart Beauty -Artist Profoilo/Makeup only/Weam Alzahrani/makeup/makeup_42.PNG', 0, 42);
 
 -- Artist 38
-INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Manal Hamza', '966541131643', 'makeup', 300.00, 500.00, 1900.00, NULL, 'https://www.instagram.com/mh_makeupartist_?dmpr=dXhqNjh3bjI2dXBy', 1, '2026-11-18 17:08:31');
+INSERT INTO artists (full_name, whatsapp_number, service_category, min_regular_price, max_regular_price, bridal_price_start, salon_name, portfolio_url, consent_agreed, submitted_at) VALUES ('Manal Hamza', '966541131643', 'makeup', NULL, NULL, 1900.00, NULL, 'https://www.instagram.com/mh_makeupartist_?dmpr=dXhqNjh3bjI2dXBy', 1, '2026-11-18 17:08:31');
 SET @artist_id = LAST_INSERT_ID();
 INSERT INTO artist_locations (artist_id, location_type, area_code) VALUES
 (@artist_id, 'studio', 'south');
@@ -940,4 +940,74 @@ INSERT INTO artist_images (artist_id, image_url, is_profile_avatar, sort_order) 
 (@artist_id, 'Smart Beauty -Artist Profoilo/Hair only/Arzaq Alolaqi/hair/hair_27.PNG', 0, 27);
 
 -- Final seed: commit all INSERTs after successful execution.
+COMMIT;
+
+USE smart_beauty_db;
+
+SET @col_exists = (
+    SELECT COUNT(*)
+    FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = 'smart_beauty_db'
+      AND TABLE_NAME = 'artists'
+      AND COLUMN_NAME = 'service_tags'
+);
+
+SET @sql_add_col = IF(
+    @col_exists = 0,
+    'ALTER TABLE artists ADD COLUMN service_tags VARCHAR(255) NULL AFTER service_category;',
+    'SELECT "Column service_tags already exists";'
+);
+
+PREPARE stmt FROM @sql_add_col;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET SQL_SAFE_UPDATES = 0;
+START TRANSACTION;
+
+UPDATE artists
+SET service_tags = CASE
+    WHEN full_name = 'Raghad' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Ameerh Salih' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Ohoud Al-Shammari' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Jori Glamour' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Lulu' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Wadha Alharbi' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Elham Saqr' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Ahood Abdulrahman' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Reen' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Ghadah Aljohani' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Areej AlMawlid' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Wjdan Hakami' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Sumaya AlGhamdi' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Beautifly Salon' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Amal Ahmed' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Dolah Alzhrani' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Raghad Ayman' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Soso' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Ikraam Alhasani' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Nazo Leady' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Samerah Alsayed' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Bridal Hair'
+    WHEN full_name = 'Fatima Al-Qarni' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Shroq Abdullah' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Shahad Alhebshi' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Layan Alattas' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Ebtisam Alahdl' THEN 'Bridal Makeup'
+    WHEN full_name = 'Azezh snoosy' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'EMAN ALAHDL' THEN 'Bridal Makeup'
+    WHEN full_name = 'Rahaf Alamodi' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Makeup.177x' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Ohood Taher' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Zain abalali' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Fatima AlDossari' THEN 'Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Shrouq almohammdi' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Huda Omar alamoudi' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup'
+    WHEN full_name = 'Lujain Khlifah' THEN 'Soft Makeup,Evening Makeup,Bridal Makeup,Hairstyling,Bridal Hair'
+    WHEN full_name = 'Weam Alzahrani' THEN 'Bridal Makeup'
+    WHEN full_name = 'Manal Hamza' THEN 'Bridal Makeup'
+    WHEN full_name = 'Nabila Alhashimi' THEN 'Hairstyling,Bridal Hair'
+    WHEN full_name = 'Arzaq alolaqi' THEN 'Hairstyling,Bridal Hair'
+    ELSE service_tags
+END;
+
 COMMIT;

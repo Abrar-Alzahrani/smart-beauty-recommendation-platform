@@ -179,7 +179,9 @@ router.get('/:id', async (req, res) => {
       SELECT
         artist_id,
         full_name,
+        whatsapp_number,
         service_category,
+        service_tags,
         min_regular_price,
         max_regular_price,
         bridal_price_start,
@@ -188,7 +190,7 @@ router.get('/:id', async (req, res) => {
       FROM artists
       WHERE artist_id = ?
     `, [id]);
-
+    
     if (artists.length === 0) {
       return res.status(404).json({
         success: false,

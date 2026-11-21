@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="/smart_beauty.png">
 </head>
 <body>
   <header class="header">
@@ -53,81 +54,8 @@
       </label>
     </div>
 
-    <div class="cards">
-      <article class="card" data-cat="Makeup" data-loc="Central" data-service-loc="Client's Home,Studio" data-price="200">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Hair" data-loc="North" data-service-loc="Salon" data-price="200">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Makeup &amp; Hair" data-loc="Central" data-service-loc="Client's Home,Artist's Home" data-price="400">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Makeup" data-loc="South" data-service-loc="Client's Home" data-price="250">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Makeup" data-loc="North" data-service-loc="Studio,Salon" data-price="350">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Makeup &amp; Hair" data-loc="Central" data-service-loc="Client's Home,Salon,Studio" data-price="500">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Hair" data-loc="South" data-service-loc="Artist's Home" data-price="100">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="Makeup &amp; Hair" data-loc="North" data-service-loc="Client's Home,Artist's Home" data-price="300">
-        <div class="card-img">
-          <img src="YOUR-IMAGE-PATH-1" alt="Artist Image 1" />
-        </div>
-        <div class="card-body">
-          <a href="artist-profile.html" class="card-view">view</a>
-        </div>
-      </article>
-    </div>
-
-    <p class="no-results" id="noResults" hidden>No artists match your search.</p>
+    <div class="cards" id="artistCards" aria-live="polite"></div>
+      <p class="no-results" id="noResults" hidden>No artists match your search.</p>
   </main>
 
   <div class="drawer" id="filters">
@@ -175,25 +103,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="group">
-          <legend>Upload Photo</legend>
-          <label class="upload-box" id="uploadBox" for="photoUpload">
-            <input class="sr" type="file" id="photoUpload" name="photo" accept="image/*" />
-            <div class="upload-placeholder" id="uploadPlaceholder">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#724c5a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              <span class="upload-title">Click to upload or drag &amp; drop</span>
-              <span class="upload-hint">PNG, JPG or WEBP</span>
-            </div>
-            <div class="upload-preview" id="uploadPreview" hidden>
-              <img id="previewImg" src="" alt="Uploaded preview" />
-              <span class="upload-filename" id="uploadFileName"></span>
-            </div>
-          </label>
-        </fieldset>
+        
       </div>
 
       <div class="panel-foot">

@@ -36,7 +36,7 @@
     </div>
 
     <form class="search-row" action="findartists.html" method="get">
-      <input class="search-input" id="searchInput" type="search" name="q" aria-label="Search artists" />
+      <input class="search-input" id="searchInput" type="search" name="q" placeholder="Search artist by name..." aria-label="Search artists" />
       <button class="btn-search" type="submit">Search</button>
       <a class="btn-filters" href="#filters">
         Filters
@@ -92,18 +92,16 @@
         <fieldset class="group">
           <legend>Budget Range</legend>
           <div class="range">
-            <input type="range" name="min" min="100" max="500" step="50" value="100" aria-label="Minimum budget" />
-            <input type="range" name="max" min="100" max="500" step="50" value="500" aria-label="Maximum budget" />
+            <input type="range" name="min" min="100" max="5000" step="100" value="100" aria-label="Minimum budget" />
+            <input type="range" name="max" min="100" max="5000" step="100" value="5000" aria-label="Maximum budget" />
           </div>
           <div class="range-value">
             SAR
-            <input type="number" name="min_price" value="100" min="100" max="500" aria-label="From" />
+            <input type="number" name="min_price" value="100" min="100" max="5000" aria-label="From" />
             -
-            <input type="number" name="max_price" value="500" min="100" max="500" aria-label="To" />
+            <input type="number" name="max_price" value="5000" min="100" max="5000" aria-label="To" />
           </div>
         </fieldset>
-
-        
       </div>
 
       <div class="panel-foot">

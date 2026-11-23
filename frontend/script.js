@@ -6,14 +6,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const areaLabel = {north:'North',central:'Central',south:'South'};
   const number = value => value === null || value === undefined || value === '' ? null : Number(value);
   const money = value => {const n=number(value);return n === null || !Number.isFinite(n)?'Not listed':`${n.toLocaleString('en-US')} SAR`;};
-  async function api(url){const res=await fetch(url);const json=await res.json();if(!res.ok||!json.success)throw new Error(json.message||'Request failed');return json;}
+  async function api(url, options){const res=await fetch(url,options);const json=await res.json();if(!res.ok||!json.success)throw new Error(json.message||'Request failed');return json;}
   function el(tag, className, content){const node=document.createElement(tag);if(className)node.className=className;if(content!==undefined)node.textContent=content;return node;}
+
+  let currentUser = null;
+  try { currentUser = JSON.parse(localStorage.getItem('smart_beauty_user') || 'null'); } catch {}
+
+  const authBtn = $('.auth-btn');
+  if (authBtn && currentUser?.full_name) {
+    authBtn.textContent = `${currentUser.full_name} (Logout)`;
+    authBtn.href = '#';
+    authBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('smart_beauty_user');
+      location.reload();
+    });
+  }
+
   function artistCard(a){
     const card=el('article','card');
     const imageBox=el('div','card-img');
     if(a.profile_image_url){const img=el('img');img.src=a.profile_image_url;img.alt=`${a.full_name} portfolio`;img.loading='lazy';img.onerror=()=>{imageBox.replaceChildren(el('span','image-fallback','Image unavailable'));};imageBox.append(img);}
     else imageBox.append(el('span','image-fallback','No image available'));
-    const info=el('div','artist-card-info');info.append(el('strong','',a.full_name),el('span','',categoryLabel[a.service_category]||a.service_category),el('span','',`From ${money(a.min_regular_price)}`));
+    const hasRegular = number(a.min_regular_price) !== null;
+    const hasBridal = number(a.bridal_price_start) !== null;
+    const priceText = hasRegular
+      ? `From ${money(a.min_regular_price)}`
+      : (hasBridal ? `Bridal from ${money(a.bridal_price_start)}` : `From ${money(null)}`);
+    const info=el('div','artist-card-info');info.append(el('strong','',a.full_name),el('span','',categoryLabel[a.service_category]||a.service_category),el('span','',priceText));
     const body=el('div','card-body');const link=el('a','card-view','view');link.href=`artist-profile.html?id=${encodeURIComponent(a.artist_id)}`;body.append(link);
     card.append(imageBox,info,body);return card;
   }
@@ -37,13 +57,26 @@ document.addEventListener('DOMContentLoaded', () => {
         if((cat==='makeup'||cat==='hair')&&a.service_category!==cat)return false;
         if(areas.length&&!a.locations?.some(loc=>areas.includes(loc.area_code)))return false;
         if(locations.length&&!a.locations?.some(loc=>locations.includes(loc.location_type)&&(areas.length===0||areas.includes(loc.area_code))))return false;
-        // An artist matches the budget when their published regular price range overlaps it.
-        const lo=number(a.min_regular_price),hi=number(a.max_regular_price)??lo;
-        if(isExplore&&lo!==null&&max!==null&&lo>max)return false;
-        if(isExplore&&hi!==null&&min!==null&&hi<min)return false;
+        if(isExplore&&(min!==null||max!==null)){
+          const regLo=number(a.min_regular_price);
+          const regHi=number(a.max_regular_price)??regLo;
+          const bridal=number(a.bridal_price_start);
+          const regularMatches=(regLo!==null||regHi!==null)&&
+            !((regLo!==null&&max!==null&&regLo>max)||(regHi!==null&&min!==null&&regHi<min));
+          const bridalMatches=bridal!==null&&
+            !((min!==null&&bridal<min)||(max!==null&&bridal>max));
+          if(!regularMatches&&!bridalMatches)return false;
+        }
         return true;
       });
-      if(sort){const direction=sort.value==='desc'?-1:1;result.sort((a,b)=>direction*((number(a.min_regular_price)??Infinity)-(number(b.min_regular_price)??Infinity)));}
+      if(sort){
+        const direction=sort.value==='desc'?-1:1;
+        result.sort((a,b)=>{
+          const priceA=number(a.min_regular_price)??number(a.bridal_price_start)??Infinity;
+          const priceB=number(b.min_regular_price)??number(b.bridal_price_start)??Infinity;
+          return direction*(priceA-priceB);
+        });
+      }
       cards.replaceChildren(...(isExplore?result:result.slice(0,4)).map(artistCard));
       if(noResults){noResults.hidden=result.length>0;noResults.textContent=result.length?'':'No artists match your search.';}
     }
@@ -68,14 +101,144 @@ document.addEventListener('DOMContentLoaded', () => {
     const avatar=$('.avatar-placeholder'),portfolio=$('.portfolio-grid'),lists=$$('.info-card .pricing-list');
     const whatsapp=$('.btn-whatsapp'),social=$('.btn-social');
     const reviewButtons=$$('#openReviewBtn, #openReviewBtnSecondary');
-    reviewButtons.forEach(btn=>{btn.disabled=true;btn.title='Reviews are not available yet';btn.style.display='none';});
-    $('#ratingText').textContent='Reviews are not available yet';
+    const ratingText=$('#ratingText');
+    const emptyState=$('#emptyState');
+    const reviewPromptText=$('#reviewPromptText');
+    const reviewsList=$('#reviewsList');
+    const addMoreWrapper=$('#addMoreWrapper');
+    const modal=$('#reviewModal');
+    const closeModalBtn=$('#closeModalBtn');
+    const reviewForm=$('#reviewForm');
+    const starButtons=$$('#starRatingContainer .star-btn');
+    const ratingError=$('#ratingError');
+    const reviewerNameInput=$('#reviewerName');
+    const reviewerCommentInput=$('#reviewerComment');
+    let selectedRating=0;
+
+    function setStars(val){
+      selectedRating=val;
+      if(ratingError)ratingError.style.display='none';
+      starButtons.forEach(btn=>{
+        const active=Number(btn.dataset.value)<=val;
+        btn.classList.toggle('active',active);
+        const poly=btn.querySelector('polygon');
+        if(poly){
+          poly.setAttribute('fill',active?'currentColor':'none');
+        }
+      });
+    }
+
+    starButtons.forEach(btn=>{
+      btn.addEventListener('click',()=>setStars(Number(btn.dataset.value)));
+    });
+
+    function openModal(){
+      if(!currentUser?.user_id){
+        alert('Please sign in first to write a review.');
+        location.href='login.html';
+        return;
+      }
+      if(reviewerNameInput){
+        reviewerNameInput.value=currentUser.full_name||'';
+        reviewerNameInput.readOnly=true;
+      }
+      if(reviewerCommentInput)reviewerCommentInput.value='';
+      if(ratingError)ratingError.style.display='none';
+      setStars(0);
+      if(modal)modal.style.display='flex';
+    }
+
+    function closeModal(){
+      if(modal)modal.style.display='none';
+    }
+
+    closeModalBtn?.addEventListener('click',closeModal);
+    modal?.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+
+    async function loadReviews(artistId){
+      try{
+        const data=await api(`/api/artists/${encodeURIComponent(artistId)}/reviews`);
+        if(ratingText){
+          ratingText.textContent=data.count
+            ? `${data.averageRating} / 5 (${data.count} ${data.count===1?'review':'reviews'})`
+            : 'No reviews yet';
+        }
+        if(reviewsList&&emptyState&&addMoreWrapper){
+          if(data.reviews?.length){
+            emptyState.style.display='none';
+            reviewsList.style.display='';
+            addMoreWrapper.style.display='';
+            reviewsList.replaceChildren(...data.reviews.map(r => {
+              const item = el('div', 'review-item');
+              const top = el('div', 'review-top');
+              const starsCount = Math.max(1, Math.min(5, Number(r.rating) || 0));
+              const starsText = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+
+              top.append(
+                el('span', 'review-author', r.full_name),
+                el('span', 'review-stars', starsText)
+              );
+              item.append(top);
+
+              if (r.comment) {
+                item.append(el('p', 'review-comment', r.comment));
+              }
+              return item;
+            }));
+          }else{
+            reviewsList.style.display='none';
+            addMoreWrapper.style.display='none';
+            emptyState.style.display='';
+          }
+        }
+      }catch{}
+    }
+
+    reviewForm?.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!currentUser?.user_id)return openModal();
+      if(!selectedRating){
+        if(ratingError)ratingError.style.display='block';
+        else alert('Please select a star rating.');
+        return;
+      }
+      try{
+        await api(`/api/artists/${encodeURIComponent(id)}/reviews`,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            user_id:currentUser.user_id,
+            rating:selectedRating,
+            comment:reviewerCommentInput?.value.trim()||'',
+          }),
+        });
+        closeModal();
+        await loadReviews(id);
+      }catch(err){
+        alert(err.message);
+      }
+    });
+
+    if(reviewPromptText){
+      reviewPromptText.textContent=currentUser?.user_id
+        ? 'Share your experience with this artist.'
+        : 'Sign in to share your experience with this artist.';
+    }
+
+    reviewButtons.forEach(btn=>{
+      btn.style.display='';
+      btn.disabled=false;
+      btn.title=currentUser?.user_id?'Write a review':'Sign in to review';
+      btn.addEventListener('click',openModal);
+    });
+
     $('#statusBadge').textContent='Artist profile';
     if(tags)tags.replaceChildren();
     if(portfolio)portfolio.replaceChildren();
     if(lists[0])lists[0].replaceChildren();if(lists[1])lists[1].replaceChildren();
     if(whatsapp)whatsapp.hidden=true;if(social)social.hidden=true;
     if(!id||!/^\d+$/.test(id)){title.textContent='Choose an artist from Find Artists';return;}
+    loadReviews(id);
     function row(label,value){const r=el('div','pricing-row');r.append(el('span','',label),el('span','',value));return r;}
     api(`/api/artists/${encodeURIComponent(id)}`).then(({artist:a})=>{
       title.textContent=a.full_name;document.title=`${a.full_name} - Smart Beauty`;
@@ -142,5 +305,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const password=$('#password'),toggle=$('#toggle-password'),eye=$('#eye-icon');
   if(password&&toggle&&eye){const initial=eye.innerHTML;const visible='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';toggle.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';eye.innerHTML=show?visible:initial;toggle.setAttribute('aria-label',show?'Hide password':'Show password');});}
-  for(const selector of ['#signin-form','#signup-form'])$(selector)?.addEventListener('submit',e=>{e.preventDefault();alert('Account registration and sign-in are not available yet.');});
+  for(const selector of ['#signin-form','#signup-form']){
+    const form=$(selector);
+    form?.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const isSignup=form.id==='signup-form';
+      const body=Object.fromEntries(new FormData(form));
+      try{
+        const data=await api(isSignup?'/api/auth/register':'/api/auth/login',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(body),
+        });
+        localStorage.setItem('smart_beauty_user',JSON.stringify(data.user));
+        location.href='home.html';
+      }catch(err){
+        alert(err.message);
+      }
+    });
+  }
 });

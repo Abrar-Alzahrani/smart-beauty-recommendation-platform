@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="/smart_beauty.png"></head>
+  <link rel="icon" type="image/png" href="/smart_beauty.png">
+</head>
 <body>
 
   <header class="header">
@@ -73,7 +74,7 @@
           </div>
 
           <div class="empty-reviews-state" id="emptyState">
-            <p class="empty-prompt">Reviews will be available after account verification is enabled.</p>
+            <p class="empty-prompt" id="reviewPromptText">Sign in to share your experience with this artist.</p>
             <button type="button" class="btn-primary-mauve" id="openReviewBtn">Write a Review</button>
           </div>
 
@@ -87,7 +88,7 @@
   </main>
 
   <!-- Share Your Experience Modal -->
-  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
 

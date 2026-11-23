@@ -6,6 +6,8 @@ const path = require('path');
 
 const pool = require('./db');
 const artistsRoutes = require('./artists');
+const authRoutes = require('./auth');
+const reviewsRoutes = require('./reviews');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -20,6 +22,8 @@ app.use('/images', express.static(imagesDir));
 
 // API routes
 app.use('/api/artists', artistsRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/artists/:id/reviews', reviewsRoutes);
 
 // Health check
 app.get('/api/health', async (req, res) => {

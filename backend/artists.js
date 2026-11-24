@@ -1,4 +1,3 @@
-
 const express = require('express');
 const pool = require('./db');
 
@@ -23,10 +22,11 @@ function validId(value) {
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-function formatArtist(artist) {
+function formatArtist(artist, locations = []) {
   return {
     ...artist,
-    profile_image_url: imageUrl(artist.profile_image)
+    profile_image_url: imageUrl(artist.profile_image),
+    locations
   };
 }
 
@@ -148,10 +148,33 @@ router.get('/', async (req, res) => {
       ORDER BY a.artist_id ASC
     `, params);
 
+    let locationsByArtist = new Map();
+    if (artists.length > 0) {
+      const artistIds = artists.map(a => a.artist_id);
+      const placeholders = artistIds.map(() => '?').join(',');
+      const [allLocations] = await pool.query(`
+        SELECT id, artist_id, location_type, area_code
+        FROM artist_locations
+        WHERE artist_id IN (${placeholders})
+        ORDER BY id ASC
+      `, artistIds);
+
+      for (const loc of allLocations) {
+        if (!locationsByArtist.has(loc.artist_id)) {
+          locationsByArtist.set(loc.artist_id, []);
+        }
+        locationsByArtist.get(loc.artist_id).push({
+          id: loc.id,
+          location_type: loc.location_type,
+          area_code: loc.area_code
+        });
+      }
+    }
+
     res.json({
       success: true,
       count: artists.length,
-      artists: artists.map(formatArtist)
+      artists: artists.map(a => formatArtist(a, locationsByArtist.get(a.artist_id) || []))
     });
 
   } catch (error) {
@@ -190,7 +213,7 @@ router.get('/:id', async (req, res) => {
       FROM artists
       WHERE artist_id = ?
     `, [id]);
-    
+
     if (artists.length === 0) {
       return res.status(404).json({
         success: false,
@@ -235,4 +258,3 @@ router.get('/:id', async (req, res) => {
 });
 
 module.exports = router;
-  

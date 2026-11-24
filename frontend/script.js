@@ -46,17 +46,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const minBox=panel?.querySelector('input[name="min_price"]'),maxBox=panel?.querySelector('input[name="max_price"]');
     const params=new URLSearchParams(location.search);if(search)search.value=params.get('q')||'';
     const selectedCategory=()=>({'cat-mh':'both','cat-makeup':'makeup','cat-hair':'hair'}[catInputs.find(x=>x.checked)?.id]||'all');
+
+    function syncBudget(source){
+      if(!minSlider||!maxSlider||!minBox||!maxBox)return;
+      const minBound=Number(minSlider.min)||100;
+      const maxBound=Number(maxSlider.max)||5000;
+      let minVal=number(source==='slider'?minSlider.value:minBox.value);
+      let maxVal=number(source==='slider'?maxSlider.value:maxBox.value);
+      if(minVal!==null)minVal=Math.max(minBound,Math.min(maxBound,minVal));
+      if(maxVal!==null)maxVal=Math.max(minBound,Math.min(maxBound,maxVal));
+      if(minVal!==null&&maxVal!==null&&minVal>maxVal){
+        if(source==='min'||source==='minSlider')maxVal=minVal;
+        else minVal=maxVal;
+      }
+      if(minVal!==null){minSlider.value=minVal;minBox.value=minVal;}
+      if(maxVal!==null){maxSlider.value=maxVal;maxBox.value=maxVal;}
+    }
+
     function render(){
       const term=(search?.value||'').trim().toLocaleLowerCase();const cat=selectedCategory();
-      const areas=$$('input[name="loc"]:checked',panel||document).map(x=>x.value.toLowerCase());
+      const areas=$$('input[name="loc"]:checked',panel||document).map(x=>x.value.trim().toLowerCase());
       const locations=$$('input[name="service_loc"]:checked',panel||document).map(x=>Object.keys(locationLabel).find(k=>locationLabel[k]===x.value)).filter(Boolean);
       const min=number(minBox?.value),max=number(maxBox?.value);
       const result=all.filter(a=>{
         if(term&&!a.full_name.toLocaleLowerCase().includes(term))return false;
         if(cat==='both'&&a.service_category!=='both')return false;
         if((cat==='makeup'||cat==='hair')&&a.service_category!==cat)return false;
-        if(areas.length&&!a.locations?.some(loc=>areas.includes(loc.area_code)))return false;
-        if(locations.length&&!a.locations?.some(loc=>locations.includes(loc.location_type)&&(areas.length===0||areas.includes(loc.area_code))))return false;
+        const artistLocs=Array.isArray(a.locations)?a.locations:[];
+        if(areas.length&&!artistLocs.some(loc=>areas.includes(String(loc.area_code||'').toLowerCase())))return false;
+        if(locations.length&&!artistLocs.some(loc=>locations.includes(String(loc.location_type||'').toLowerCase())&&(areas.length===0||areas.includes(String(loc.area_code||'').toLowerCase()))))return false;
         if(isExplore&&(min!==null||max!==null)){
           const regLo=number(a.min_regular_price);
           const regHi=number(a.max_regular_price)??regLo;
@@ -87,12 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
     $('.search-row')?.addEventListener('submit',e=>{e.preventDefault();render();});
     panel?.addEventListener('submit',e=>{e.preventDefault();render();location.hash='artists';});
     const show=panel?.querySelector('.btn-show');show?.addEventListener('click',e=>{e.preventDefault();render();location.hash='artists';});
-    panel?.addEventListener('reset',()=>setTimeout(()=>{render();},0));
-    // Synchronize range sliders and number fields.
-    for(const [slider,box] of [[minSlider,minBox],[maxSlider,maxBox]]){
-      slider?.addEventListener('input',()=>{box.value=slider.value;});
-      box?.addEventListener('input',()=>{if(slider)slider.value=box.value;});
-    }
+    panel?.addEventListener('reset',()=>setTimeout(()=>{syncBudget('slider');render();},0));
+    minSlider?.addEventListener('input',()=>{syncBudget('minSlider');render();});
+    maxSlider?.addEventListener('input',()=>{syncBudget('maxSlider');render();});
+    minBox?.addEventListener('input',()=>{syncBudget('min');render();});
+    maxBox?.addEventListener('input',()=>{syncBudget('max');render();});
   }
   const profile=$('.profile-header-card');
   if(profile){

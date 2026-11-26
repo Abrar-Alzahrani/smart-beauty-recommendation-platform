@@ -47,12 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const params=new URLSearchParams(location.search);if(search)search.value=params.get('q')||'';
     const selectedCategory=()=>({'cat-mh':'both','cat-makeup':'makeup','cat-hair':'hair'}[catInputs.find(x=>x.checked)?.id]||'all');
 
+    // source: 'minSlider' | 'maxSlider' | 'slider' (read from sliders) or 'min' | 'max' (read from number boxes)
     function syncBudget(source){
       if(!minSlider||!maxSlider||!minBox||!maxBox)return;
       const minBound=Number(minSlider.min)||100;
       const maxBound=Number(maxSlider.max)||5000;
-      let minVal=number(source==='slider'?minSlider.value:minBox.value);
-      let maxVal=number(source==='slider'?maxSlider.value:maxBox.value);
+      const fromSlider=source==='minSlider'||source==='maxSlider'||source==='slider';
+      let minVal=number(fromSlider?minSlider.value:minBox.value);
+      let maxVal=number(fromSlider?maxSlider.value:maxBox.value);
       if(minVal!==null)minVal=Math.max(minBound,Math.min(maxBound,minVal));
       if(maxVal!==null)maxVal=Math.max(minBound,Math.min(maxBound,maxVal));
       if(minVal!==null&&maxVal!==null&&minVal>maxVal){

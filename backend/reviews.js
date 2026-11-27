@@ -2,11 +2,13 @@ const express = require('express');
 const pool = require('./db');
 const router = express.Router({ mergeParams: true });
 
+// Check that an id is a positive whole number
 const validId = (v) => {
   const n = Number(v);
   return Number.isSafeInteger(n) && n > 0 ? n : null;
 };
 
+// Get all reviews and the average rating
 // GET /api/artists/:id/reviews
 router.get('/', async (req, res) => {
   try {
@@ -32,6 +34,7 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Add a review (or update the old one from the same user)
 // POST /api/artists/:id/reviews
 router.post('/', async (req, res) => {
   try {
@@ -46,6 +49,7 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Rating must be between 1 and 5.' });
     }
 
+    // One review per user per artist (UNIQUE key in schema.sql)
     await pool.query(`
       INSERT INTO reviews (artist_id, user_id, rating, comment)
       VALUES (?, ?, ?, ?)

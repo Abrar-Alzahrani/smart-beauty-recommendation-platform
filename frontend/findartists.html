@@ -6,28 +6,36 @@
   <title>Find artists | Smart Beauty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Main stylesheet for the whole site -->
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="/smart_beauty.png">
 </head>
 <body>
+  <!-- Top bar: logo, page links, login button -->
   <header class="header">
+    <!-- Logo (links to Home page) -->
     <a href="home.html" class="logo">Smart Beauty</a>
+    <!-- Page links (hidden on small screens, see style.css) -->
     <nav class="nav">
       <a href="home.html">Home</a>
       <a href="findartists.html" class="active">Find artists</a>
       <a href="contact.html">Contact Us</a>
     </nav>
+    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
+  <!-- Find artists page -->
   <main class="explore">
     <h1>Explore Beauty Artists</h1>
 
+    <!-- Category radios (hidden), styled through the pill labels below -->
     <input class="sr" type="radio" name="cat" id="cat-all" checked />
     <input class="sr" type="radio" name="cat" id="cat-mh" />
     <input class="sr" type="radio" name="cat" id="cat-makeup" />
     <input class="sr" type="radio" name="cat" id="cat-hair" />
+    <!-- Category buttons: All / Makeup & Hair / Makeup / Hair -->
     <div class="pills">
       <label class="pill" for="cat-all">All</label>
       <label class="pill" for="cat-mh">Makeup &amp; Hair</label>
@@ -35,15 +43,18 @@
       <label class="pill" for="cat-hair">Hair</label>
     </div>
 
+    <!-- Search by artist name -->
     <form class="search-row" action="findartists.html" method="get">
       <input class="search-input" id="searchInput" type="search" name="q" placeholder="Search artist by name..." aria-label="Search artists" />
       <button class="btn-search" type="submit">Search</button>
+      <!-- Opens the filters panel (#filters, CSS :target) -->
       <a class="btn-filters" href="#filters">
         Filters
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a2c3a" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5L3 4z"/></svg>
       </a>
     </form>
 
+    <!-- Artists title and sort by price -->
     <div class="list-head" id="artists">
       <h2>Artists</h2>
       <label class="sort">Sort by
@@ -54,10 +65,13 @@
       </label>
     </div>
 
+    <!-- Artist cards are added here by script.js -->
     <div class="cards" id="artistCards" aria-live="polite"></div>
+      <!-- Shown when no artist matches -->
       <p class="no-results" id="noResults" hidden>No artists match your search.</p>
   </main>
 
+  <!-- Filters panel (opens with #filters in the URL) -->
   <div class="drawer" id="filters">
     <a class="drawer-bg" href="#artists" aria-label="Close filters"></a>
     <form class="panel" action="findartists.html" method="get">
@@ -71,6 +85,7 @@
 
       <div class="panel-body">
         <fieldset class="group">
+          <!-- Filter: area (North / Central / South) -->
           <legend>Choose the area</legend>
           <div class="chips">
             <label class="chip"><input class="sr" type="checkbox" name="loc" value="Central" /><span class="face"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Central</span></label>
@@ -80,6 +95,7 @@
         </fieldset>
 
         <fieldset class="group">
+          <!-- Filter: where the service is done -->
           <legend>Service Location</legend>
           <div class="chips">
             <label class="chip"><input class="sr" type="checkbox" name="service_loc" value="Client's Home" /><span class="face"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Client's Home</span></label>
@@ -90,6 +106,7 @@
         </fieldset>
 
         <fieldset class="group">
+          <!-- Filter: price range in SAR -->
           <legend>Budget Range</legend>
           <div class="range">
             <input type="range" name="min" min="100" max="5000" step="100" value="100" aria-label="Minimum budget" />
@@ -102,9 +119,9 @@
             <input type="number" name="max_price" value="5000" min="100" max="5000" aria-label="To" />
           </div>
         </fieldset>
-      </div>
-      
-      <fieldset class="group">
+
+        <fieldset class="group">
+          <!-- Photo upload box (preview only, not sent to the server yet) -->
           <legend>Upload the photo</legend>
           <label class="upload-box" id="uploadBox" for="photoUpload">
             <input class="sr" type="file" id="photoUpload" name="photo" accept="image/*" />
@@ -120,6 +137,7 @@
         </fieldset>
       </div>
 
+      <!-- Clear all / Show results buttons -->
       <div class="panel-foot">
         <button class="btn-clear" type="reset">Clear all</button>
         <a class="btn-show" href="#artists">Show results
@@ -129,6 +147,7 @@
     </form>
   </div>
 
+  <!-- Page logic (loads artists and applies filters) -->
   <script src="script.js"></script>
 </body>
 </html>

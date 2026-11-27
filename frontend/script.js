@@ -1,17 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+  // Text labels shown for database values
   const categoryLabel = {makeup:'Makeup Artist',hair:'Hair Artist',both:'Makeup & Hair Artist'};
   const locationLabel = {client_home:"Client's Home",salon:'Salon',studio:'Studio',artist_home:"Artist's Home"};
   const areaLabel = {north:'North',central:'Central',south:'South'};
+  // Helpers: number, money format, API call, create element
   const number = value => value === null || value === undefined || value === '' ? null : Number(value);
   const money = value => {const n=number(value);return n === null || !Number.isFinite(n)?'Not listed':`${n.toLocaleString('en-US')} SAR`;};
   async function api(url, options){const res=await fetch(url,options);const json=await res.json();if(!res.ok||!json.success)throw new Error(json.message||'Request failed');return json;}
   function el(tag, className, content){const node=document.createElement(tag);if(className)node.className=className;if(content!==undefined)node.textContent=content;return node;}
 
+  // Signed-in user (saved in the browser as smart_beauty_user)
   let currentUser = null;
   try { currentUser = JSON.parse(localStorage.getItem('smart_beauty_user') || 'null'); } catch {}
 
+  // Header button: show user name and Logout when signed in
   const authBtn = $('.auth-btn');
   if (authBtn && currentUser?.full_name) {
     authBtn.textContent = `${currentUser.full_name} (Logout)`;
@@ -23,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Builds one artist card (image, name, category, price, view link)
   function artistCard(a){
     const card=el('article','card');
     const imageBox=el('div','card-img');
@@ -34,9 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `From ${money(a.min_regular_price)}`
       : (hasBridal ? `Bridal from ${money(a.bridal_price_start)}` : `From ${money(null)}`);
     const info=el('div','artist-card-info');info.append(el('strong','',a.full_name),el('span','',categoryLabel[a.service_category]||a.service_category),el('span','',priceText));
+    // Link to the artist profile page
     const body=el('div','card-body');const link=el('a','card-view','view');link.href=`artist-profile.html?id=${encodeURIComponent(a.artist_id)}`;body.append(link);
     card.append(imageBox,info,body);return card;
   }
+  // HOME + FIND ARTISTS: load and show artist cards
   const cards=$('#artistCards');
   if(cards){
     const isExplore=!!$('.explore');let all=[];
@@ -48,10 +55,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectedCategory=()=>({'cat-mh':'both','cat-makeup':'makeup','cat-hair':'hair'}[catInputs.find(x=>x.checked)?.id]||'all');
 
     // source: 'minSlider' | 'maxSlider' | 'slider' (read from sliders) or 'min' | 'max' (read from number boxes)
+    // Keeps the budget sliders and number boxes in sync
     function syncBudget(source){
       if(!minSlider||!maxSlider||!minBox||!maxBox)return;
-      const minBound=Number(minSlider.min)||100;
-      const maxBound=Number(maxSlider.max)||5000;
+      const minBound=Number(minSlider.min);
+      const maxBound=Number(maxSlider.max);
       const fromSlider=source==='minSlider'||source==='maxSlider'||source==='slider';
       let minVal=number(fromSlider?minSlider.value:minBox.value);
       let maxVal=number(fromSlider?maxSlider.value:maxBox.value);
@@ -65,6 +73,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if(maxVal!==null){maxSlider.value=maxVal;maxBox.value=maxVal;}
     }
 
+    // Sets the budget limits from the real artist prices
+    function setBudgetBounds(){
+      if(!minSlider||!maxSlider||!minBox||!maxBox)return;
+      const prices=all.flatMap(a=>[a.min_regular_price,a.max_regular_price,a.bridal_price_start])
+        .map(number).filter(p=>p!==null&&Number.isFinite(p));
+      if(!prices.length)return;
+      const step=Number(minSlider.step)||100;
+      const low=Math.floor(Math.min(...prices)/step)*step;
+      const high=Math.ceil(Math.max(...prices)/step)*step;
+      [minSlider,maxSlider,minBox,maxBox].forEach(input=>{input.min=low;input.max=high;});
+      // Setting the "value" attribute makes "Clear all" return to these prices
+      [minSlider,minBox].forEach(input=>{input.setAttribute('value',low);input.value=low;});
+      [maxSlider,maxBox].forEach(input=>{input.setAttribute('value',high);input.value=high;});
+    }
+
+    // Applies search, category, area, location, budget and sort, then draws cards
     function render(){
       const term=(search?.value||'').trim().toLocaleLowerCase();const cat=selectedCategory();
       const areas=$$('input[name="loc"]:checked',panel||document).map(x=>x.value.trim().toLowerCase());
@@ -97,11 +121,13 @@ document.addEventListener('DOMContentLoaded', () => {
           return direction*(priceA-priceB);
         });
       }
+      // Home shows the first 4 artists, Find artists shows all
       cards.replaceChildren(...(isExplore?result:result.slice(0,4)).map(artistCard));
       if(noResults){noResults.hidden=result.length>0;noResults.textContent=result.length?'':'No artists match your search.';}
     }
     cards.append(el('p','integration-message','Loading artists...'));
-    api('/api/artists').then(data=>{all=data.artists;render();}).catch(err=>{cards.replaceChildren(el('p','integration-message',`Could not load artists: ${err.message}`));});
+    // Get all artists from the backend
+    api('/api/artists').then(data=>{all=data.artists;setBudgetBounds();render();}).catch(err=>{cards.replaceChildren(el('p','integration-message',`Could not load artists: ${err.message}`));});
     catInputs.forEach(input=>input.addEventListener('change',render));
     sort?.addEventListener('change',render);
     $('.search-row')?.addEventListener('submit',e=>{e.preventDefault();render();});
@@ -110,9 +136,10 @@ document.addEventListener('DOMContentLoaded', () => {
     panel?.addEventListener('reset',()=>setTimeout(()=>{syncBudget('slider');render();},0));
     minSlider?.addEventListener('input',()=>{syncBudget('minSlider');render();});
     maxSlider?.addEventListener('input',()=>{syncBudget('maxSlider');render();});
-    minBox?.addEventListener('input',()=>{syncBudget('min');render();});
-    maxBox?.addEventListener('input',()=>{syncBudget('max');render();});
+    minBox?.addEventListener('change',()=>{syncBudget('min');render();});
+    maxBox?.addEventListener('change',()=>{syncBudget('max');render();});
   }
+  // ARTIST PROFILE PAGE
   const profile=$('.profile-header-card');
   if(profile){
     const id=new URLSearchParams(location.search).get('id');
@@ -134,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reviewerCommentInput=$('#reviewerComment');
     let selectedRating=0;
 
+    // Highlights the selected stars in the review popup
     function setStars(val){
       selectedRating=val;
       if(ratingError)ratingError.style.display='none';
@@ -151,6 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click',()=>setStars(Number(btn.dataset.value)));
     });
 
+    // Open review popup (redirects to login if not signed in)
     function openModal(){
       if(!currentUser?.user_id){
         alert('Please sign in first to write a review.');
@@ -174,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     closeModalBtn?.addEventListener('click',closeModal);
     modal?.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 
+    // Load reviews and average rating from the backend
     async function loadReviews(artistId){
       try{
         const data=await api(`/api/artists/${encodeURIComponent(artistId)}/reviews`);
@@ -213,6 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }catch{}
     }
 
+    // Send a new review to the backend
     reviewForm?.addEventListener('submit',async e=>{
       e.preventDefault();
       if(!currentUser?.user_id)return openModal();
@@ -244,6 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : 'Sign in to share your experience with this artist.';
     }
 
+    // Write a Review buttons
     reviewButtons.forEach(btn=>{
       btn.style.display='';
       btn.disabled=false;
@@ -259,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!id||!/^\d+$/.test(id)){title.textContent='Choose an artist from Find Artists';return;}
     loadReviews(id);
     function row(label,value){const r=el('div','pricing-row');r.append(el('span','',label),el('span','',value));return r;}
+    // Get the artist details and fill the page
     api(`/api/artists/${encodeURIComponent(id)}`).then(({artist:a})=>{
       title.textContent=a.full_name;document.title=`${a.full_name} - Smart Beauty`;
       subtitle.textContent=categoryLabel[a.service_category]||'Beauty Artist';
@@ -272,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(a.images?.length){
         const avatarImage=a.images.find(i=>Number(i.is_profile_avatar)===1)||a.images[0];
         if(avatarImage?.image_url_full){const img=el('img');img.src=avatarImage.image_url_full;img.alt=a.full_name;avatar.replaceChildren(img);}
+        // Portfolio images (makeup and hair mixed)
         const rawPortfolio=a.images.filter(item=>item!==avatarImage&&Number(item.is_profile_avatar)!==1);
         const makeup=rawPortfolio.filter(i=>(i.image_url||i.image_url_full||'').toLowerCase().includes('/makeup/'));
         const hair=rawPortfolio.filter(i=>(i.image_url||i.image_url_full||'').toLowerCase().includes('/hair/'));
@@ -287,6 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const minRegular=number(a.min_regular_price);
       const maxRegular=number(a.max_regular_price);
+      // Prices section
       if(minRegular!==null&&maxRegular!==null){
         lists[0].append(row('Regular occasions',`${money(minRegular)} – ${money(maxRegular)}`));
       }else if(minRegular!==null){
@@ -295,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lists[0].append(row('Regular occasions',`Up to ${money(maxRegular)}`));
       }
       if(number(a.bridal_price_start)!==null)lists[0].append(row('Bridal package',`From ${money(a.bridal_price_start)}`));
+      // Locations section
       if(!a.locations?.length){
         lists[1].append(row('Locations','Not listed'));
       }else{
@@ -313,6 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
           lists[1].append(row(typeLabel,areas.join('، ')));
         }
       }
+      // WhatsApp link from the phone number
       // Use only valid international phone digits; never guess a missing number.
       let phone=String(a.whatsapp_number||'').replace(/[^\d]/g,'');
       if(phone.startsWith('00'))phone=phone.slice(2);
@@ -322,8 +359,10 @@ document.addEventListener('DOMContentLoaded', () => {
       try{const u=new URL(a.portfolio_url);if(['https:','http:'].includes(u.protocol)){social.href=u.href;social.target='_blank';social.rel='noopener noreferrer';social.hidden=false;}}catch{}
     }).catch(err=>{title.textContent=`Unable to load artist: ${err.message}`;});
   }
+  // LOGIN + SIGN UP: show/hide password
   const password=$('#password'),toggle=$('#toggle-password'),eye=$('#eye-icon');
   if(password&&toggle&&eye){const initial=eye.innerHTML;const visible='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';toggle.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';eye.innerHTML=show?visible:initial;toggle.setAttribute('aria-label',show?'Hide password':'Show password');});}
+  // Submit login or sign up form, save user, go to Home
   for(const selector of ['#signin-form','#signup-form']){
     const form=$(selector);
     form?.addEventListener('submit',async e=>{

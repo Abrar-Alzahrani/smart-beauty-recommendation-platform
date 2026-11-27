@@ -7,31 +7,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400&family=Poppins:wght@300;400&display=swap" rel="stylesheet" />
+  <!-- Main stylesheet for the whole site -->
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="/smart_beauty.png">
+  <script src="script.js"></script>
+
 </head>
 <body>
+  <!-- Top bar: logo, page links, login button -->
   <header class="header">
+    <!-- Logo (links to Home page) -->
     <a href="home.html" class="logo">Smart Beauty</a>
+    <!-- Page links (hidden on small screens, see style.css) -->
     <nav class="nav">
       <a href="home.html">Home</a>
       <a href="findartists.html">Find artists</a>
       <a href="contact.html" class="active">Contact Us</a>
     </nav>
+    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
 
+  <!-- Contact page content -->
   <main class="contact">
     <p class="eyebrow">To CONTACT US</p>
     <h1>We&rsquo;d love to hear from you</h1>
 
     <div class="contact-form">
+      <!-- Email link -->
       <a class="field" href="mailto:Smartbeautyuj@gmail.com">
         <span class="field-label">Email</span>
         <span class="field-value">Smartbeautyuj@gmail.com</span>
       </a>
 
+      <!-- Instagram link -->
       <a class="field" href="https://instagram.com/smartbeauty_uj" target="_blank" rel="noopener noreferrer">
         <span class="field-label">Instagram</span>
         <span class="field-value">@smartbeauty_uj</span>

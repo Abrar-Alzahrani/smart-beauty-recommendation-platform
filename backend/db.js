@@ -1,8 +1,9 @@
-
+// Load settings from .env
 require('dotenv').config();
 
 const mysql = require('mysql2/promise');
 
+// MySQL connection pool (values come from .env)
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
@@ -16,4 +17,3 @@ const pool = mysql.createPool({
 });
 
 module.exports = pool;
-  

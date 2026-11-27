@@ -7,23 +7,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Main stylesheet for the whole site -->
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="/smart_beauty.png">
 </head>
 <body>
 
+  <!-- Top bar: logo, page links, login button -->
   <header class="header">
+    <!-- Logo (links to Home page) -->
     <a href="home.html" class="logo">Smart Beauty</a>
+    <!-- Page links (hidden on small screens, see style.css) -->
     <nav class="nav">
       <a href="home.html">Home</a>
       <a href="findartists.html">Find artists</a>
       <a href="contact.html">Contact Us</a>
     </nav>
+    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
+  <!-- Artist profile page (artist id comes from ?id= in the URL) -->
   <main class="container">
     <!-- Artist Header Card -->
+    <!-- Top card: photo, name, category, tags, contact buttons -->
     <section class="profile-header-card">
       <div class="profile-left">
         <div class="avatar-placeholder" title="Artist Photo"></div>
@@ -35,7 +42,9 @@
       </div>
 
       <div class="profile-actions">
+        <!-- WhatsApp link (set by script.js) -->
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" hidden>whatsapp</a>
+        <!-- Portfolio / social link (set by script.js) -->
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn-social" hidden>social media</a>
       </div>
     </section>
@@ -43,6 +52,7 @@
     <!-- Lower Content Split Grid -->
     <div class="content-grid">
       <!-- Left Column: Portfolio -->
+      <!-- Portfolio images (added by script.js) -->
       <section class="portfolio-section">
         <h2 class="section-heading">Portfolio</h2>
         <div class="portfolio-grid"></div>
@@ -51,15 +61,18 @@
       <!-- Right Column: Services & Reviews -->
       <aside class="sidebar-cards">
         <div class="info-card">
+          <!-- Prices list (first .pricing-list) -->
           <h2 class="card-title">Services & Pricing</h2>
           <div class="pricing-list"></div>
 
+          <!-- Locations list (second .pricing-list) -->
           <h2 class="card-title">Service Locations</h2>
           <div class="pricing-list"></div>
 
           <p class="booking-note">Bookings are arranged directly with the artist.</p>
         </div>
 
+        <!-- Reviews: average rating, list and Write a Review button -->
         <div class="info-card reviews-card">
           <div class="reviews-header">
             <h2 class="card-title">Client Reviews</h2>
@@ -78,6 +91,7 @@
             <button type="button" class="btn-primary-mauve" id="openReviewBtn">Write a Review</button>
           </div>
 
+          <!-- Reviews are added here by script.js -->
           <div class="reviews-list" id="reviewsList" style="display: none;"></div>
           <div id="addMoreWrapper" style="display: none; text-align: center; margin-top: 14px;">
             <button type="button" class="btn-primary-mauve" id="openReviewBtnSecondary">Write a Review</button>
@@ -87,6 +101,7 @@
     </div>
   </main>
 
+  <!-- Review popup (opens from the Write a Review buttons) -->
   <!-- Share Your Experience Modal -->
   <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;">
     <div class="modal-dialog">
@@ -95,9 +110,11 @@
       <h2 class="modal-title" id="modalTitle">Share Your Experience</h2>
       <p class="modal-subtitle">Your beauty journey could inspire someone else.</p>
 
+      <!-- Review form: sent to /api/artists/:id/reviews -->
       <form id="reviewForm">
         <div class="form-group">
           <label class="form-label">How was your experience?</label>
+          <!-- Star rating buttons (1 to 5) -->
           <div class="star-rating-input" id="starRatingContainer">
             <button type="button" class="star-btn" data-value="1" aria-label="1 star">
               <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -133,6 +150,7 @@
     </div>
   </div>
 
+  <!-- Page logic (artist data, reviews, popup) -->
   <script src="script.js"></script>
 </body>
 </html>

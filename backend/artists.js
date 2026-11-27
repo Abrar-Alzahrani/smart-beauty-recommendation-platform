@@ -3,6 +3,7 @@ const pool = require('./db');
 
 const router = express.Router();
 
+// Turns a database image path into a /images/... URL
 function imageUrl(path) {
   if (!path) return null;
 
@@ -17,11 +18,13 @@ function imageUrl(path) {
     .join('/');
 }
 
+// Check that an id is a positive whole number
 function validId(value) {
   const id = Number(value);
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
+// Adds image URL and locations to an artist
 function formatArtist(artist, locations = []) {
   return {
     ...artist,
@@ -44,11 +47,13 @@ router.get('/', async (req, res) => {
     const conditions = [];
     const params = [];
 
+    // Filter: search by name
     if (search) {
       conditions.push('a.full_name LIKE ?');
       params.push(`%${search}%`);
     }
 
+    // Filter: service (makeup / hair / both)
     if (service) {
       if (!['makeup', 'hair', 'both'].includes(service)) {
         return res.status(400).json({
@@ -67,6 +72,7 @@ router.get('/', async (req, res) => {
       }
     }
 
+    // Filter: area (north / central / south)
     if (area) {
       if (!['north', 'central', 'south'].includes(area)) {
         return res.status(400).json({
@@ -86,6 +92,7 @@ router.get('/', async (req, res) => {
       params.push(area);
     }
 
+    // Filter: artist comes to the client home
     if (home_service !== undefined) {
       if (!['true', 'false'].includes(home_service)) {
         return res.status(400).json({
@@ -107,6 +114,7 @@ router.get('/', async (req, res) => {
       if (area) params.push(area);
     }
 
+    // Filter: maximum starting price
     if (max_price !== undefined) {
       const price = Number(max_price);
 
@@ -125,6 +133,7 @@ router.get('/', async (req, res) => {
       ? 'WHERE ' + conditions.join(' AND ')
       : '';
 
+    // Main query: artists with profile image
     const [artists] = await pool.query(`
       SELECT
         a.artist_id,
@@ -148,6 +157,7 @@ router.get('/', async (req, res) => {
       ORDER BY a.artist_id ASC
     `, params);
 
+    // Load locations for all artists in one query
     let locationsByArtist = new Map();
     if (artists.length > 0) {
       const artistIds = artists.map(a => a.artist_id);
@@ -186,6 +196,7 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Get one artist with images and locations
 // GET /api/artists/:id
 router.get('/:id', async (req, res) => {
   try {

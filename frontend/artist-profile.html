@@ -23,7 +23,7 @@
       <a href="findartists.html">Find artists</a>
       <a href="contact.html">Contact Us</a>
     </nav>
-    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
+    <!-- Login button (common.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
@@ -42,9 +42,9 @@
       </div>
 
       <div class="profile-actions">
-        <!-- WhatsApp link (set by script.js) -->
+        <!-- WhatsApp link (set by artists-ui.js) -->
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" hidden>whatsapp</a>
-        <!-- Portfolio / social link (set by script.js) -->
+        <!-- Portfolio / social link (set by artists-ui.js) -->
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn-social" hidden>social media</a>
       </div>
     </section>
@@ -52,7 +52,7 @@
     <!-- Lower Content Split Grid -->
     <div class="content-grid">
       <!-- Left Column: Portfolio -->
-      <!-- Portfolio images (added by script.js) -->
+      <!-- Portfolio images (added by artists-ui.js) -->
       <section class="portfolio-section">
         <h2 class="section-heading">Portfolio</h2>
         <div class="portfolio-grid"></div>
@@ -91,7 +91,7 @@
             <button type="button" class="btn-primary-mauve" id="openReviewBtn">Write a Review</button>
           </div>
 
-          <!-- Reviews are added here by script.js -->
+          <!-- Reviews are added here by reviews-ui.js -->
           <div class="reviews-list" id="reviewsList" style="display: none;"></div>
           <div id="addMoreWrapper" style="display: none; text-align: center; margin-top: 14px;">
             <button type="button" class="btn-primary-mauve" id="openReviewBtnSecondary">Write a Review</button>
@@ -151,6 +151,8 @@
   </div>
 
   <!-- Page logic (artist data, reviews, popup) -->
-  <script src="script.js"></script>
+  <script src="common.js"></script>
+  <script src="artists-ui.js"></script>
+  <script src="reviews-ui.js"></script>
 </body>
 </html>

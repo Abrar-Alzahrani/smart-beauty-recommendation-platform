@@ -23,7 +23,7 @@
       <a href="findartists.html">Find artists</a>
       <a href="contact.html">Contact Us</a>
     </nav>
-    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
+    <!-- Login button (common.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
@@ -34,7 +34,7 @@
     <section class="card">
       <h2>Sign In</h2>
 
-      <!-- Sign-in form: script.js sends it to /api/auth/login -->
+      <!-- Sign-in form: auth-ui.js sends it to /api/auth/login -->
       <form id="signin-form">
         <label for="email">Email</label>
         <input type="text" id="email" name="email" placeholder="Enter your email" required>
@@ -61,6 +61,7 @@
   </main>
 
   <!-- Page logic (form submit, password toggle) -->
-  <script src="script.js"></script>
+  <script src="common.js"></script>
+  <script src="auth-ui.js"></script>
 </body>
 </html>

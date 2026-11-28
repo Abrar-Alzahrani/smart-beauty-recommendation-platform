@@ -139,7 +139,7 @@ body:has(#signin-form) .card input:focus, body:has(#signup-form) .card input:foc
 .panel-close:hover { background: var(--page-bg); }
 .panel-close svg { width: 14px; height: 14px; }
 
-.panel-body { flex: 1; overflow-y: auto; padding: 0 24px; }
+.panel-body { position: relative; flex: 1; overflow-y: auto; padding: 0 24px; }
 .group { border: 0; border-bottom: 1px solid var(--p-line); padding: 24px 0; min-width: 0; }
 .group:last-child { border-bottom: 0; }
 .group legend { float: left; width: 100%; padding: 0; font-size: 18px; line-height: 24px; margin-bottom: 12px; font-weight: var(--w-head) !important; }
@@ -305,7 +305,7 @@ body:has(#signin-form) .card input:focus, body:has(#signup-form) .card input:foc
   .contact-form { gap: 28px; }
 }
 
-/* Extra styles for items added by script.js */
+/* Extra styles for items added by the js files */
 .artist-card-info { padding: 10px 16px 0; font-size: .79rem; color: var(--plum, #6b3b4a); }
 .artist-card-info strong { display: block; font-size: .95rem; overflow-wrap: anywhere; }
 .artist-card-info span { display: block; margin-top: 4px; }

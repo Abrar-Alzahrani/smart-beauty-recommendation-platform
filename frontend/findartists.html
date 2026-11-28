@@ -22,7 +22,7 @@
       <a href="findartists.html" class="active">Find artists</a>
       <a href="contact.html">Contact Us</a>
     </nav>
-    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
+    <!-- Login button (common.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
@@ -65,7 +65,7 @@
       </label>
     </div>
 
-    <!-- Artist cards are added here by script.js -->
+    <!-- Artist cards are added here by artists-ui.js -->
     <div class="cards" id="artistCards" aria-live="polite"></div>
       <!-- Shown when no artist matches -->
       <p class="no-results" id="noResults" hidden>No artists match your search.</p>
@@ -148,6 +148,7 @@
   </div>
 
   <!-- Page logic (loads artists and applies filters) -->
-  <script src="script.js"></script>
+  <script src="common.js"></script>
+  <script src="artists-ui.js"></script>
 </body>
 </html>

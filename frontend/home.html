@@ -22,7 +22,7 @@
       <a href="findartists.html">Find artists</a>
       <a href="contact.html">Contact Us</a>
     </nav>
-    <!-- Login button (script.js turns it into "Name (Logout)" when signed in) -->
+    <!-- Login button (common.js turns it into "Name (Logout)" when signed in) -->
     <a href="login.html" class="auth-btn">Login / Sign up</a>
   </header>
 
@@ -41,13 +41,14 @@
       </div>
     </section>
 
-    <!-- Artists section: script.js fills #artistCards with the first 4 artists -->
+    <!-- Artists section: artists-ui.js fills #artistCards with the first 4 artists -->
     <section class="artists" id="artists">
       <h2>Artists For You</h2>
       <div class="cards" id="artistCards" aria-live="polite"></div>
       </section>
   </main>
   <!-- Page logic (loads artists from /api/artists) -->
-  <script src="script.js"></script>
+  <script src="common.js"></script>
+  <script src="artists-ui.js"></script>
 </body>
 </html>

@@ -100,7 +100,6 @@ Note: the frontend loads all artists with one request and filters them in the br
 
 - Token-based authentication (e.g. JWT) so the server verifies who submits a review
 - Recommend artists from an uploaded inspiration photo
-- Online booking
 
 ## Team
 

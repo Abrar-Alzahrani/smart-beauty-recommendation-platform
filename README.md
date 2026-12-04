@@ -56,7 +56,12 @@ npm install express mysql2 dotenv cors
 
 ### 2. Set up the database
 
-Create a MySQL database and the tables (`artists`, `artist_images`, `artist_locations`, `users`, `reviews`).
+Create an empty MySQL database, then run these files in order:
+
+1. `schema.sql` (creates the tables: `artists`, `artist_images`, `artist_locations`, `users`, `reviews`)
+2. `seed.sql` (adds the 40 artists with their locations and images)
+
+Run `seed.sql` on empty tables only.
 
 ### 3. Create a `.env` file in `backend/`
 
@@ -88,6 +93,8 @@ Open http://localhost:3000
 | POST   | `/api/auth/register`       | Create an account                                                                 |
 | POST   | `/api/auth/login`          | Log in                                                                            |
 | GET    | `/api/health`              | Check backend and database connection                                             |
+
+Note: the frontend loads all artists with one request and filters them in the browser.
 
 ## Future Work
 
